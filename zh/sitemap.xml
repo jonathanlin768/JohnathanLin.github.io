@@ -2,21 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://windypath.com/posts/35_not_the_end_of_software_developer/</loc>
-    <lastmod>2024-06-23T19:30:14+08:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://windypath.com/en/posts/35_not_the_end_of_software_developer/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="zh"
-                href="https://windypath.com/posts/35_not_the_end_of_software_developer/"
-                />
+    <loc>https://windypath.com/posts/ai_coding_era_rewards_imagination/</loc>
+    <lastmod>2026-08-16T13:27:14+08:00</lastmod>
   </url><url>
     <loc>https://windypath.com/categories/</loc>
-    <lastmod>2024-06-23T19:30:14+08:00</lastmod>
+    <lastmod>2026-12-13T00:03:25+08:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
@@ -29,7 +19,7 @@
                 />
   </url><url>
     <loc>https://windypath.com/posts/</loc>
-    <lastmod>2024-06-23T19:30:14+08:00</lastmod>
+    <lastmod>2026-12-13T00:03:25+08:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
@@ -42,7 +32,7 @@
                 />
   </url><url>
     <loc>https://windypath.com/</loc>
-    <lastmod>2024-06-23T19:30:14+08:00</lastmod>
+    <lastmod>2026-12-13T00:03:25+08:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
@@ -55,7 +45,7 @@
                 />
   </url><url>
     <loc>https://windypath.com/categories/%E6%8A%80%E6%9C%AF%E6%96%87%E7%AB%A0/</loc>
-    <lastmod>2024-06-23T19:30:14+08:00</lastmod>
+    <lastmod>2026-12-13T00:03:25+08:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
@@ -68,7 +58,7 @@
                 />
   </url><url>
     <loc>https://windypath.com/categories/%E6%9D%82%E8%B0%88/</loc>
-    <lastmod>2024-06-23T19:30:14+08:00</lastmod>
+    <lastmod>2026-08-16T13:27:14+08:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
@@ -78,6 +68,58 @@
                 rel="alternate"
                 hreflang="zh"
                 href="https://windypath.com/categories/%E6%9D%82%E8%B0%88/"
+                />
+  </url><url>
+    <loc>https://windypath.com/categories/%E6%B8%B8%E6%88%8F%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%BC%80%E5%8F%91%E7%BB%8F%E9%AA%8C/</loc>
+    <lastmod>2026-06-03T20:11:29+08:00</lastmod>
+  </url><url>
+    <loc>https://windypath.com/posts/game_server_experience_5/</loc>
+    <lastmod>2026-06-03T20:11:29+08:00</lastmod>
+  </url><url>
+    <loc>https://windypath.com/posts/game_review_of_dynasty_warriors_origin/</loc>
+    <lastmod>2026-01-07T22:58:13+08:00</lastmod>
+  </url><url>
+    <loc>https://windypath.com/categories/%E7%8E%A9%E5%90%8E%E6%84%9F/</loc>
+    <lastmod>2026-01-07T22:58:13+08:00</lastmod>
+  </url><url>
+    <loc>https://windypath.com/categories/cs2/</loc>
+    <lastmod>2025-12-27T23:21:23+08:00</lastmod>
+  </url><url>
+    <loc>https://windypath.com/categories/%E7%94%B5%E7%AB%9E%E8%AF%84%E8%AE%BA/</loc>
+    <lastmod>2025-12-27T23:21:23+08:00</lastmod>
+  </url><url>
+    <loc>https://windypath.com/posts/after_niko_top18_in_2025/</loc>
+    <lastmod>2025-12-27T23:21:23+08:00</lastmod>
+  </url><url>
+    <loc>https://windypath.com/categories/diy%E6%8A%98%E8%85%BE/</loc>
+    <lastmod>2026-12-13T00:03:25+08:00</lastmod>
+  </url><url>
+    <loc>https://windypath.com/posts/home_server_maintenance_guide/</loc>
+    <lastmod>2026-12-13T00:03:25+08:00</lastmod>
+  </url><url>
+    <loc>https://windypath.com/posts/game_server_experience_4/</loc>
+    <lastmod>2025-08-10T11:28:29+08:00</lastmod>
+  </url><url>
+    <loc>https://windypath.com/posts/game_server_experience_3/</loc>
+    <lastmod>2025-07-13T14:24:08+08:00</lastmod>
+  </url><url>
+    <loc>https://windypath.com/posts/game_server_experience_2/</loc>
+    <lastmod>2025-06-09T21:30:14+08:00</lastmod>
+  </url><url>
+    <loc>https://windypath.com/posts/game_server_experience_1/</loc>
+    <lastmod>2025-02-16T17:30:14+08:00</lastmod>
+  </url><url>
+    <loc>https://windypath.com/posts/35_not_the_end_of_software_developer/</loc>
+    <lastmod>2024-06-23T19:30:14+08:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://windypath.com/en/posts/35_not_the_end_of_software_developer/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh"
+                href="https://windypath.com/posts/35_not_the_end_of_software_developer/"
                 />
   </url><url>
     <loc>https://windypath.com/posts/two_month_voluntary_project_conclusion/</loc>
@@ -273,6 +315,15 @@
                 href="https://windypath.com/posts/compare_web_with_game_server/"
                 />
   </url><url>
+    <loc>https://windypath.com/tags/%E7%8B%AC%E7%AB%8B%E4%B8%AA%E4%BA%BA%E9%A1%B9%E7%9B%AE/</loc>
+    <lastmod>2022-04-05T18:37:07+08:00</lastmod>
+  </url><url>
+    <loc>https://windypath.com/posts/individual_project_experience/</loc>
+    <lastmod>2022-04-05T18:37:07+08:00</lastmod>
+  </url><url>
+    <loc>https://windypath.com/tags/%E5%BC%80%E5%8F%91/</loc>
+    <lastmod>2022-04-05T18:37:07+08:00</lastmod>
+  </url><url>
     <loc>https://windypath.com/tags/python/</loc>
     <lastmod>2021-11-13T15:31:00+08:00</lastmod>
   </url><url>
@@ -319,7 +370,7 @@
     <lastmod>2020-02-09T17:21:03+08:00</lastmod>
   </url><url>
     <loc>https://windypath.com/posts/python_connect_mongodb_and_oracle/</loc>
-    <lastmod>2020-02-09T17:06:29+08:00</lastmod>
+    <lastmod>2026-12-13T00:03:25+08:00</lastmod>
   </url><url>
     <loc>https://windypath.com/posts/mongodb_search_script/</loc>
     <lastmod>2020-02-09T16:36:27+08:00</lastmod>
@@ -399,8 +450,6 @@
                 hreflang="zh"
                 href="https://windypath.com/archives/"
                 />
-  </url><url>
-    <loc>https://windypath.com/resume/</loc>
   </url><url>
     <loc>https://windypath.com/myfriends/</loc>
     <xhtml:link

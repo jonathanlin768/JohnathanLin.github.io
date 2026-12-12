@@ -1,67 +1,63 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>WinXp on WindyPath - Study And Practice, Years Of It</title>
     <link>https://windypath.com/en/tags/winxp/</link>
     <description>Recent content in WinXp on WindyPath - Study And Practice, Years Of It</description>
-    <generator>Hugo -- gohugo.io</generator>
+    <generator>Hugo</generator>
     <language>en</language>
-    <copyright>© Windypath 风萧古道 **For Chinese Software**. [闽ICP备15016446号-3](https://beian.miit.gov.cn/)</copyright>
-    <lastBuildDate>Sun, 02 Oct 2022 18:51:17 +0800</lastBuildDate>
+    <copyright>© Windypath 风萧古道 For Chinese Software.</copyright>
+    <lastBuildDate>Sun, 02 Oct 2022 18:51:17 &#43;0800</lastBuildDate>
     <atom:link href="https://windypath.com/en/tags/winxp/rss.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Windows XP Virtual Machine Chinese Version Without Activation Image Download</title>
       <link>https://windypath.com/en/posts/nostalgic_winxp/</link>
-      <pubDate>Sun, 02 Oct 2022 18:51:17 +0800</pubDate>
       <guid>https://windypath.com/en/posts/nostalgic_winxp/</guid>
-      <description>&lt;h1 id=&#34;click-here-to-download-my-virtual-machine-image&#34;&gt;Click here to download my virtual machine image&lt;/h1&gt;
+      <pubDate>Sun, 02 Oct 2022 18:51:17 &#43;0800</pubDate>
+      <description>Click here to download my virtual machine image Download virtual machine image: Link：https://pan.baidu.com/s/1yfY0SjDrtOeuTiEWf7YizA?pwd=374l Fetch Code：374l My VirtualBox version is 6.1</description>
+      <content:encoded>&lt;h1 id=&#34;click-here-to-download-my-virtual-machine-image&#34;&gt;Click here to download my virtual machine image&lt;/h1&gt;
 &lt;p&gt;Download virtual machine image:&lt;/p&gt;
 &lt;p&gt;Link：https://pan.baidu.com/s/1yfY0SjDrtOeuTiEWf7YizA?pwd=374l&lt;/p&gt;
 &lt;p&gt;Fetch Code：374l&lt;/p&gt;
-&lt;p&gt;My VirtualBox version is 6.1&lt;/p&gt;</description>
-      <content:encoded><![CDATA[<h1 id="click-here-to-download-my-virtual-machine-image">Click here to download my virtual machine image</h1>
-<p>Download virtual machine image:</p>
-<p>Link：https://pan.baidu.com/s/1yfY0SjDrtOeuTiEWf7YizA?pwd=374l</p>
-<p>Fetch Code：374l</p>
-<p>My VirtualBox version is 6.1</p>
-<h1 id="let-me-talk-about-nostalgic">Let me talk about nostalgic</h1>
-<p>For most people, Win95 is their youth, so they create UI component library <a href="https://github.com/arturbien/React95">React95</a>, or create an OS <a href="https://github.com/SerenityOS/serenity">serenity</a> together. But for most Chinese people, when they got PC in 2000-2010, they used Windows XP in their PC.</p>
-<p><a href="https://sh1zuku.csie.io/#/">sh1zuku</a> is from China, Taiwan, he created a Windows XP simulator on website: <a href="https://github.com/ShizukuIchi/winXP">Project Link</a>, <a href="https://winxp.vercel.app/">Online Demo</a>, and another programmer from Vietnam wrote a Windows 7 Simulator on website <a href="https://win7simu.visnalize.com/">Online Demo</a>.</p>
-<p>Honestly, I don&rsquo;t have enough ability to develop simulator program like them, but I have an idea that I can install a Windows XP virtual machine on my PC.</p>
-<h1 id="the-steps-you-might-choose">The steps you might choose</h1>
-<ol>
-<li>Install VirtualBox.</li>
-<li>Download Image: Find Windows XP Image in <a href="https://msdn.itellyou.cn/">MSDN Itellyou</a> and then download it.</li>
-<li>Install the Image in VirtualBox.</li>
-<li>Run the installed image, and install the OS.</li>
-</ol>
-<p>Then, you will discover that the Windows XP only has 30-day trail. In the early 2000s, piracy was rampant, and Microsoft took strong measures to limit it. Even if you enter the correct serial number when you install, Microsoft will ask you to activate using a phone, etc.</p>
-<p>But I just want to experienct the old OS in my PC! (It&rsquo;s too hard for me to activate a copyrighted WinXP!)</p>
-<h1 id="the-right-solution">The Right Solution</h1>
-<p>So I don&rsquo;t use this copyrighted WinXP image anymore, I should search some WinXP image without activation.</p>
-<p>Here, I found <a href="https://github.com/lucianoferrari/winxpimage">github WinXPImage</a> from Github, but his Image file saved on Google Drive. I have downloaded that and uploaded to Baidu Cloud:</p>
-<p>Link：https://pan.baidu.com/s/1ypKeaZixJXnbqAo4ZT0YLQ?pwd=30dd
-Fetch Code：30dd</p>
-<p>When you install this image on VirtualBox, you will get a WinXP(<strong>English Edition</strong>) that you can use indefinitely.</p>
-<p>But you may not be able to start this Image successfully, you should execute this after importing the OVA File:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cmd" data-lang="cmd"><span style="display:flex;"><span>vbox-img geometry --filename Windows_XP_Professional-disk1.vdi --format VDI --cylinders 5874 --heads 255 --sectors 56
-</span></span></code></pre></div><p>From <a href="https://github.com/lucianoferrari/winxpimage/issues/1">github issue</a> streeg&rsquo;s solution.</p>
-<h1 id="how-to-chinesize-windows-xp">How to Chinesize Windows XP?</h1>
-<p>I want to use Chinese Windows XP to reminisce about the past, but this image doesn&rsquo;t have Chinese language support.</p>
-<p>After searching many source, I finally found a language package mui_win_xp_pro_n_cd1 in <a href="https://msdn.alicesworld.tech/Windows%20XP">here</a>.</p>
-<p>I downloaded it and uploaded to Baidu Cloud:</p>
-<p>Link：https://pan.baidu.com/s/18mW9OCRejMDoEpUcih-zlA?pwd=peu4</p>
-<p>Fetch Code：peu4</p>
-<p>Then,</p>
-<ol>
-<li>Configure share folder in Windows XP virtual machine. <a href="https://www.jianshu.com/p/060103d48244">Source</a></li>
-<li>Transfer mui_win_xp_pro_n_cd1.iso to Windows XP virtual machine by share folder.</li>
-<li>Install it, <a href="https://www.docin.com/p-2998336055.html">Source</a></li>
-</ol>
-<p>Finally, reboot Windows XP virtual machine.</p>
-<p>Screenshot:
-<img loading="lazy" src="/images/nostalgic_xp.png" alt=""  />
-</p>]]></content:encoded>
+&lt;p&gt;My VirtualBox version is 6.1&lt;/p&gt;
+&lt;h1 id=&#34;let-me-talk-about-nostalgic&#34;&gt;Let me talk about nostalgic&lt;/h1&gt;
+&lt;p&gt;For most people, Win95 is their youth, so they create UI component library &lt;a href=&#34;https://github.com/arturbien/React95&#34;&gt;React95&lt;/a&gt;, or create an OS &lt;a href=&#34;https://github.com/SerenityOS/serenity&#34;&gt;serenity&lt;/a&gt; together. But for most Chinese people, when they got PC in 2000-2010, they used Windows XP in their PC.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://sh1zuku.csie.io/#/&#34;&gt;sh1zuku&lt;/a&gt; is from China, Taiwan, he created a Windows XP simulator on website: &lt;a href=&#34;https://github.com/ShizukuIchi/winXP&#34;&gt;Project Link&lt;/a&gt;, &lt;a href=&#34;https://winxp.vercel.app/&#34;&gt;Online Demo&lt;/a&gt;, and another programmer from Vietnam wrote a Windows 7 Simulator on website &lt;a href=&#34;https://win7simu.visnalize.com/&#34;&gt;Online Demo&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Honestly, I don&amp;rsquo;t have enough ability to develop simulator program like them, but I have an idea that I can install a Windows XP virtual machine on my PC.&lt;/p&gt;
+&lt;h1 id=&#34;the-steps-you-might-choose&#34;&gt;The steps you might choose&lt;/h1&gt;
+&lt;ol&gt;
+&lt;li&gt;Install VirtualBox.&lt;/li&gt;
+&lt;li&gt;Download Image: Find Windows XP Image in &lt;a href=&#34;https://msdn.itellyou.cn/&#34;&gt;MSDN Itellyou&lt;/a&gt; and then download it.&lt;/li&gt;
+&lt;li&gt;Install the Image in VirtualBox.&lt;/li&gt;
+&lt;li&gt;Run the installed image, and install the OS.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Then, you will discover that the Windows XP only has 30-day trail. In the early 2000s, piracy was rampant, and Microsoft took strong measures to limit it. Even if you enter the correct serial number when you install, Microsoft will ask you to activate using a phone, etc.&lt;/p&gt;
+&lt;p&gt;But I just want to experienct the old OS in my PC! (It&amp;rsquo;s too hard for me to activate a copyrighted WinXP!)&lt;/p&gt;
+&lt;h1 id=&#34;the-right-solution&#34;&gt;The Right Solution&lt;/h1&gt;
+&lt;p&gt;So I don&amp;rsquo;t use this copyrighted WinXP image anymore, I should search some WinXP image without activation.&lt;/p&gt;
+&lt;p&gt;Here, I found &lt;a href=&#34;https://github.com/lucianoferrari/winxpimage&#34;&gt;github WinXPImage&lt;/a&gt; from Github, but his Image file saved on Google Drive. I have downloaded that and uploaded to Baidu Cloud:&lt;/p&gt;
+&lt;p&gt;Link：https://pan.baidu.com/s/1ypKeaZixJXnbqAo4ZT0YLQ?pwd=30dd
+Fetch Code：30dd&lt;/p&gt;
+&lt;p&gt;When you install this image on VirtualBox, you will get a WinXP(&lt;strong&gt;English Edition&lt;/strong&gt;) that you can use indefinitely.&lt;/p&gt;
+&lt;p&gt;But you may not be able to start this Image successfully, you should execute this after importing the OVA File:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-cmd&#34; data-lang=&#34;cmd&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;vbox-img geometry --filename Windows_XP_Professional-disk1.vdi --format VDI --cylinders 5874 --heads 255 --sectors 56
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;From &lt;a href=&#34;https://github.com/lucianoferrari/winxpimage/issues/1&#34;&gt;github issue&lt;/a&gt; streeg&amp;rsquo;s solution.&lt;/p&gt;
+&lt;h1 id=&#34;how-to-chinesize-windows-xp&#34;&gt;How to Chinesize Windows XP?&lt;/h1&gt;
+&lt;p&gt;I want to use Chinese Windows XP to reminisce about the past, but this image doesn&amp;rsquo;t have Chinese language support.&lt;/p&gt;
+&lt;p&gt;After searching many source, I finally found a language package mui_win_xp_pro_n_cd1 in &lt;a href=&#34;https://msdn.alicesworld.tech/Windows%20XP&#34;&gt;here&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;I downloaded it and uploaded to Baidu Cloud:&lt;/p&gt;
+&lt;p&gt;Link：https://pan.baidu.com/s/18mW9OCRejMDoEpUcih-zlA?pwd=peu4&lt;/p&gt;
+&lt;p&gt;Fetch Code：peu4&lt;/p&gt;
+&lt;p&gt;Then,&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Configure share folder in Windows XP virtual machine. &lt;a href=&#34;https://www.jianshu.com/p/060103d48244&#34;&gt;Source&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Transfer mui_win_xp_pro_n_cd1.iso to Windows XP virtual machine by share folder.&lt;/li&gt;
+&lt;li&gt;Install it, &lt;a href=&#34;https://www.docin.com/p-2998336055.html&#34;&gt;Source&lt;/a&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Finally, reboot Windows XP virtual machine.&lt;/p&gt;
+&lt;p&gt;Screenshot:
+&lt;img loading=&#34;lazy&#34; src=&#34;https://windypath.com/images/nostalgic_xp.png&#34; alt=&#34;&#34;  /&gt;
+&lt;/p&gt;</content:encoded>
     </item>
   </channel>
 </rss>
