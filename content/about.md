@@ -23,6 +23,3 @@ url: "/about/"
 Email: [windypathblog@gmail.com](mailto:windypathblog@gmail.com)
 
 Telegram: [@windypath](https://t.me/windypath)
-
-
-{{< cs2ShowStat >}}

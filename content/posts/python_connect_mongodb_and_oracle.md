@@ -1,6 +1,7 @@
 ---
 title: "Python连接MongoDB和Oracle实战"
 date: 2020-02-09T17:06:29+08:00
+lastmod: 2026-12-13T00:03:25+08:00
 draft: false
 categories: ["技术文章"]
 ---
@@ -17,7 +18,6 @@ categories: ["技术文章"]
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 # @Time    : 2019/12/23 14:02
-# @Author  : Johnathan Lin 林佳庆
 """
 数据导入Mongo模块
 """

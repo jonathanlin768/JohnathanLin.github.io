@@ -1,0 +1,7 @@
+{{- $entries := slice -}}
+{{- range where site.RegularPages "Section" "posts" -}}
+  {{- if not .Params.searchHidden -}}
+    {{- $entries = $entries | append (dict "title" .Title "permalink" .Permalink "content" .Plain "summary" .Summary) -}}
+  {{- end -}}
+{{- end -}}
+{{- $entries | jsonify -}}

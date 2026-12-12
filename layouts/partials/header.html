@@ -9,6 +9,9 @@
     {{- $links = $links | append (dict "url" $url "label" .Name "active" $active) -}}
   {{- end -}}
 {{- end -}}
+{{- with site.Home.OutputFormats.Get "RSS" -}}
+  {{- $links = $links | append (dict "url" .RelPermalink "label" "RSS" "active" false) -}}
+{{- end -}}
 <header class="site-bar">
   <div class="site-bar-inner">
     <a class="site-brand" href="{{ site.Home.RelPermalink }}" accesskey="h">

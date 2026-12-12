@@ -1,0 +1,16 @@
+{{- range site.Data.friends }}
+<div class="friend-link">
+  {{- with .avatar }}
+  <div class="friend-link-avatar"><img src="{{ . }}" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer"></div>
+  {{- end }}
+  <div>
+    <div class="friend-link-name"><a href="{{ .website | default .github }}">{{ .name }}</a></div>
+    {{- with .bio }}
+    <div class="friend-link-bio">{{ . }}</div>
+    {{- end }}
+  </div>
+  {{- with .github }}
+  <a href="{{ . }}">GitHub</a>
+  {{- end }}
+</div>
+{{- end -}}

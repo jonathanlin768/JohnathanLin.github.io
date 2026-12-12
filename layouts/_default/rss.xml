@@ -1,0 +1,81 @@
+{{- $page := . -}}
+{{- $pages := .Pages -}}
+{{- if .IsHome -}}
+  {{- $pages = site.RegularPages -}}
+{{- else if .IsSection -}}
+  {{- $pages = .RegularPages -}}
+{{- end -}}
+{{- $pages = where $pages "Section" "posts" -}}
+{{- $pages = where $pages "Date.IsZero" false -}}
+{{- $pages = $pages.ByDate.Reverse -}}
+{{- if gt site.Config.Services.RSS.Limit 0 -}}
+  {{- $pages = first site.Config.Services.RSS.Limit $pages -}}
+{{- end -}}
+{{- $dateFormat := "Mon, 02 Jan 2006 15:04:05 -0700" -}}
+{{- $author := site.Params.author -}}
+{{- if not $author -}}
+  {{- $author = site.Author -}}
+{{- end -}}
+{{- $authorContact := "" -}}
+{{- if reflect.IsMap $author -}}
+  {{- with $author.email -}}
+    {{- $authorContact = . -}}
+    {{- with $author.name -}}
+      {{- $authorContact = printf "%s (%s)" $authorContact . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- printf `<?xml version="1.0" encoding="utf-8"?>` | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>{{ if not .IsHome }}{{ .Title | html }} on {{ end }}{{ site.Title | html }}</title>
+    <link>{{ .Permalink | html }}</link>
+    <description>Recent content {{ if not .IsHome }}in {{ .Title | html }} {{ end }}on {{ site.Title | html }}</description>
+    {{- with site.Params.images }}
+    <image>
+      <url>{{ index . 0 | absURL | html }}</url>
+      <title>{{ if not $page.IsHome }}{{ $page.Title | html }} on {{ end }}{{ site.Title | html }}</title>
+      <link>{{ $page.Permalink | html }}</link>
+    </image>
+    {{- end }}
+    <generator>Hugo</generator>
+    <language>{{ .Language.LanguageCode | default .Language.Lang | html }}</language>
+    {{- with $authorContact }}
+    <managingEditor>{{ . | html }}</managingEditor>
+    <webMaster>{{ . | html }}</webMaster>
+    {{- end }}
+    {{- with site.Copyright }}
+    <copyright>{{ . | html }}</copyright>
+    {{- end }}
+    {{- with $pages.ByLastmod.Reverse }}
+      {{- $lastmod := (index . 0).Lastmod }}
+      {{- if not $lastmod.IsZero }}
+    <lastBuildDate>{{ $lastmod.Format $dateFormat }}</lastBuildDate>
+      {{- end }}
+    {{- end }}
+    {{- with .OutputFormats.Get "RSS" }}
+    <atom:link href="{{ .Permalink | html }}" rel="self" type="{{ .MediaType.Type | html }}" />
+    {{- end }}
+    {{- range $pages }}
+    <item>
+      <title>{{ .Title | html }}</title>
+      <link>{{ .Permalink | html }}</link>
+      <guid>{{ .Permalink | html }}</guid>
+      <pubDate>{{ .Date.Format $dateFormat }}</pubDate>
+      {{- with $authorContact }}
+      <author>{{ . | html }}</author>
+      {{- end }}
+      {{- $summary := or .Description .Summary | plainify | htmlUnescape -}}
+      {{- $summary = trim (replaceRE `\s+` " " $summary) " " -}}
+      {{- $characters := split $summary "" -}}
+      {{- if gt (len $characters) 220 -}}
+        {{- $summary = printf "%s…" (delimit (first 219 $characters) "") -}}
+      {{- end }}
+      <description>{{ $summary | html }}</description>
+      {{- if and site.Params.ShowFullTextinRSS .Content }}
+      <content:encoded>{{ partialCached "windypath/rss-content.html" . .Permalink | html }}</content:encoded>
+      {{- end }}
+    </item>
+    {{- end }}
+  </channel>
+</rss>

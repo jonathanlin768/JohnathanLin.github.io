@@ -3,7 +3,7 @@ title: 风萧古道 - 勤学苦练，年复一年
 paginate: 5
 theme: PaperMod
 
-Copyright: "© Windypath 风萧古道 **For Chinese Software**."
+Copyright: "© Windypath 风萧古道 For Chinese Software."
 
 enableRobotsTXT: true
 buildDrafts: false
@@ -100,8 +100,8 @@ languages:
   zh:
     languageName: 点击这里切换中文网站
     weight: 1
-    description: 勤学苦练，年复一年
     params: 
+      description: 勤学苦练，年复一年
       homeInfoParams:
         Title: "凌虚"
         Role: "服务器开发工程师"
@@ -169,8 +169,8 @@ languages:
     languageName: Switch to English Page
     weight: 2
     title: WindyPath - Study And Practice, Years Of It
-    description: Study And Practice, Years Of It
     params: 
+      description: Study And Practice, Years Of It
       homeInfoParams:
         Title: "Jonathan Lin"
         Role: "Server Software Engineer"

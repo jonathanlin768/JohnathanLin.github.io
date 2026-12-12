@@ -1,7 +1,7 @@
 ---
 title: "My Friends"
-hideenFromSearch: true
+searchHidden: true
 showtoc: false
 ---
 
-{{< friendList githubLoginList="0x2E,ch549235962,kwh3884858,Chengke123">}}
+{{< friend-cards >}}
