@@ -352,7 +352,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
     transition: background-color 140ms ease;
 }
 
-.post-list .post-entry:active, #searchResults li:active, #searchResults .focus { transform: none; }
+.post-list .post-entry:active, #searchResults li:active { transform: none; }
 .post-list .post-entry:focus-within, .post-list .first-entry:focus-within { background: var(--wp-muted); }
 .post-list .entry-link:focus-visible { outline-offset: -2px; border-radius: var(--wp-radius-control); }
 
@@ -648,9 +648,19 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 
 #searchbox input::placeholder { color: var(--wp-muted-foreground); }
 #searchbox input:focus { border-color: var(--wp-ring); }
+.search-status { margin: 0; }
+.search-status:not(:empty) {
+    margin-block-start: .8rem;
+    padding: .75rem .85rem;
+    border: 1px solid var(--wp-border);
+    border-radius: var(--wp-radius-control);
+    background: var(--wp-muted);
+    color: var(--wp-muted-foreground);
+    font-size: .9375rem;
+}
 #searchResults { margin: .8rem 0 0; padding: 0; }
 
-#searchResults li, #searchResults .focus {
+#searchResults li {
     margin: .4rem 0;
     border: 1px solid var(--wp-border);
     padding: .7rem .8rem;
@@ -660,7 +670,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
     font-size: .975rem;
 }
 
-#searchResults .focus, #searchResults li:hover, #searchResults li:focus-within {
+#searchResults li:hover, #searchResults li:focus-within {
     border-color: var(--wp-ring);
     background: var(--wp-muted);
 }

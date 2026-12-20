@@ -12,6 +12,10 @@
     <input id="searchInput" type="search" aria-label="{{ .Title }}"
       placeholder="{{ .Params.placeholder | default (i18n "wp_search_placeholder") }}" autocomplete="off" maxlength="64" autofocus>
   </div>
+  <p id="searchStatus" class="search-status" role="status"
+    data-loading="{{ i18n "wp_search_loading" }}"
+    data-no-results="{{ i18n "wp_search_no_results" }}"
+    data-unavailable="{{ i18n "wp_search_unavailable" }}"></p>
   <ul id="searchResults" aria-label="{{ i18n "wp_search_results" }}"></ul>
 </div>
 {{ end }}

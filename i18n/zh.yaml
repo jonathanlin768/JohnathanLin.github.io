@@ -26,6 +26,12 @@ wp_search_placeholder:
   other: 输入文章标题或关键词
 wp_search_results:
   other: 搜索结果
+wp_search_loading:
+  other: 正在加载搜索索引…
+wp_search_no_results:
+  other: 未找到相关文章。试试更短或不同的关键词。
+wp_search_unavailable:
+  other: 搜索暂时不可用。请刷新页面后重试。
 wp_archive_year_navigation:
   other: 按年份跳转
 wp_archive_date_format:

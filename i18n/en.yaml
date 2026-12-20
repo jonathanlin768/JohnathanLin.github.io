@@ -26,6 +26,12 @@ wp_search_placeholder:
   other: Search by title or keyword
 wp_search_results:
   other: Search results
+wp_search_loading:
+  other: Loading the search index…
+wp_search_no_results:
+  other: No matching articles. Try a shorter or different keyword.
+wp_search_unavailable:
+  other: Search is temporarily unavailable. Refresh the page to try again.
 wp_archive_year_navigation:
   other: Jump to a year
 wp_archive_date_format:
