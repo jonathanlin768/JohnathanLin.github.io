@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>DIY on WindyPath - Study And Practice, Years Of It</title>
+    <link>https://windypath.com/en/categories/diy/</link>
+    <description>Recent content in DIY on WindyPath - Study And Practice, Years Of It</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <copyright>© Windypath 风萧古道 For Chinese Software.</copyright>
+    <lastBuildDate>Sun, 13 Dec 2026 00:03:25 &#43;0800</lastBuildDate>
+    <atom:link href="https://windypath.com/en/categories/diy/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>A Practical Guide to Maintaining a Linux Home Server</title>
+      <link>https://windypath.com/en/posts/home_server_maintenance_guide/</link>
+      <guid>https://windypath.com/en/posts/home_server_maintenance_guide/</guid>
+      <pubDate>Sat, 06 Dec 2025 22:40:14 &#43;0800</pubDate>
+      <description>In 2025, most regular people really do not need to build a home server. Aside from the joy of getting everything installed, it mostly just collects dust and wastes electricity. Still, it is a great chance to get hands-o…</description>
+      <content:encoded>&lt;blockquote&gt;
+&lt;p&gt;In 2025, most regular people really do not need to build a home server. Aside from the joy of getting everything installed, it mostly just collects dust and wastes electricity.
+Still, it is a great chance to get hands-on experience with Linux. If you are curious, it is fun to play around with.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h1 id=&#34;what-do-i-mean-by-home-server&#34;&gt;What Do I Mean by &amp;ldquo;Home Server&amp;rdquo;?&lt;/h1&gt;
+&lt;p&gt;In this post, a home server means a mini PC (such as an Intel NUC) that you buy and install an OS on yourself. It does not include pre-built NAS devices like Synology.&lt;/p&gt;
+&lt;p&gt;You buy a mini PC, install Linux, set up your own services, and manage the ports, memory, disks, and operations yourself.&lt;/p&gt;
+&lt;p&gt;Most regular users only use a home server for two things:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Storing photos&lt;/li&gt;
+&lt;li&gt;Downloading uncut 4K movies&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Programmers might do a few more things:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Hosting private Git repositories&lt;/li&gt;
+&lt;li&gt;Running custom scripts on a schedule&lt;/li&gt;
+&lt;li&gt;Hosting online ebooks (some technical books only exist as scanned PDFs, and downloading them every time you want to check something is a pain)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Tech-savvy gamers might also:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Host private game servers (like Palworld)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Pet owners might also:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Upload home security camera recordings to their own server to keep forever&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h1 id=&#34;my-advice&#34;&gt;My Advice&lt;/h1&gt;
+&lt;h2 id=&#34;tip-1-always-deploy-with-docker&#34;&gt;Tip 1: Always Deploy With Docker&lt;/h2&gt;
+&lt;p&gt;If you maintain your own server, most of the apps you install will be open-source software, and every developer has different habits.&lt;/p&gt;
+&lt;p&gt;Some prefer configuring their app with global environment variables. Others insist on starting the app in one very specific way.&lt;/p&gt;
+&lt;p&gt;Installation steps are not always consistent either. Some apps let you install as &lt;code&gt;root&lt;/code&gt;, which you might do if you are new to Linux. Others strongly tell you to create a dedicated user and group. You might follow one guide and install an app under &lt;code&gt;/usr/local&lt;/code&gt;, then install the next one under &lt;code&gt;/home/username&lt;/code&gt;. Months later, you will have no idea where anything is, since you rarely log into this server.&lt;/p&gt;
+&lt;p&gt;Docker gives you a much cleaner setup. Every app runs in its own container with its own environment variables and directories. In &lt;code&gt;docker-compose.yml&lt;/code&gt;, you clearly map container ports to host ports and container directories to host paths. When an app needs a database, both containers can share an internal network.&lt;/p&gt;
+&lt;p&gt;Here is an example you can put in a single &lt;code&gt;compose.yaml&lt;/code&gt;. Gitea and MySQL talk to each other over Compose&amp;rsquo;s internal network, so the database port is only reachable inside that network. Gitea&amp;rsquo;s web port is bound only to the host&amp;rsquo;s loopback address.&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-yaml&#34; data-lang=&#34;yaml&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;services&lt;/span&gt;:
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#f92672&#34;&gt;gitea&lt;/span&gt;:
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#f92672&#34;&gt;image&lt;/span&gt;: &lt;span style=&#34;color:#ae81ff&#34;&gt;docker.gitea.com/gitea:1.24.0&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#f92672&#34;&gt;restart&lt;/span&gt;: &lt;span style=&#34;color:#ae81ff&#34;&gt;unless-stopped&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#f92672&#34;&gt;depends_on&lt;/span&gt;:
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      - &lt;span style=&#34;color:#ae81ff&#34;&gt;db&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#f92672&#34;&gt;ports&lt;/span&gt;:
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      - &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;127.0.0.1:18080:3000&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#f92672&#34;&gt;volumes&lt;/span&gt;:
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      - &lt;span style=&#34;color:#ae81ff&#34;&gt;gitea_data:/data&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#f92672&#34;&gt;environment&lt;/span&gt;:
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#f92672&#34;&gt;GITEA__database__DB_TYPE&lt;/span&gt;: &lt;span style=&#34;color:#ae81ff&#34;&gt;mysql&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#f92672&#34;&gt;GITEA__database__HOST&lt;/span&gt;: &lt;span style=&#34;color:#ae81ff&#34;&gt;db:3306&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#f92672&#34;&gt;GITEA__database__NAME&lt;/span&gt;: &lt;span style=&#34;color:#ae81ff&#34;&gt;example_app&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#f92672&#34;&gt;GITEA__database__USER&lt;/span&gt;: &lt;span style=&#34;color:#ae81ff&#34;&gt;example_app&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#f92672&#34;&gt;GITEA__database__PASSWD&lt;/span&gt;: &lt;span style=&#34;color:#ae81ff&#34;&gt;${GITEA_DB_PASSWORD:?set GITEA_DB_PASSWORD}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#f92672&#34;&gt;db&lt;/span&gt;:
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#f92672&#34;&gt;image&lt;/span&gt;: &lt;span style=&#34;color:#ae81ff&#34;&gt;mysql:8.0&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#f92672&#34;&gt;restart&lt;/span&gt;: &lt;span style=&#34;color:#ae81ff&#34;&gt;unless-stopped&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#f92672&#34;&gt;volumes&lt;/span&gt;:
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      - &lt;span style=&#34;color:#ae81ff&#34;&gt;db_data:/var/lib/mysql&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#f92672&#34;&gt;environment&lt;/span&gt;:
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#f92672&#34;&gt;MYSQL_DATABASE&lt;/span&gt;: &lt;span style=&#34;color:#ae81ff&#34;&gt;example_app&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#f92672&#34;&gt;MYSQL_USER&lt;/span&gt;: &lt;span style=&#34;color:#ae81ff&#34;&gt;example_app&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#f92672&#34;&gt;MYSQL_PASSWORD&lt;/span&gt;: &lt;span style=&#34;color:#ae81ff&#34;&gt;${GITEA_DB_PASSWORD:?set GITEA_DB_PASSWORD}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#f92672&#34;&gt;MYSQL_ROOT_PASSWORD&lt;/span&gt;: &lt;span style=&#34;color:#ae81ff&#34;&gt;${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;volumes&lt;/span&gt;:
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#f92672&#34;&gt;gitea_data&lt;/span&gt;:
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#f92672&#34;&gt;db_data&lt;/span&gt;:
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Before starting it, set values for both password variables locally. You can store them in a local &lt;code&gt;.env&lt;/code&gt; file with restricted file permissions, and only keep the variable names if you share the config publicly. Once started, Gitea connects to the database at &lt;code&gt;db:3306&lt;/code&gt;. On the first run, you may need to wait a bit for the database to finish initializing.&lt;/p&gt;
+&lt;p&gt;Containers also make it easy to set auto-start on boot and auto-restart on crashes.&lt;/p&gt;
+&lt;p&gt;When you want to stop a service, run &lt;code&gt;docker compose down&lt;/code&gt; first. Only delete the data volumes after you confirm your backups work and you really do not need the data anymore.&lt;/p&gt;
+&lt;p&gt;Compared to wiring services directly into &lt;code&gt;systemctl&lt;/code&gt;—where weird errors happen and logs can be hard to track down—Docker lets you see every service running on your server at a glance.&lt;/p&gt;
+&lt;p&gt;Use a single non-root user and organize each app&amp;rsquo;s &lt;code&gt;docker-compose.yml&lt;/code&gt; under &lt;code&gt;~&lt;/code&gt;. Right now, I keep a &lt;code&gt;docker-compose&lt;/code&gt; folder under &lt;code&gt;~&lt;/code&gt;, with one subfolder per app name. Each subfolder holds just one file: &lt;code&gt;docker-compose.yml&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Whenever I want to start an app, I just &lt;code&gt;cd&lt;/code&gt; into its folder and run &lt;code&gt;docker compose up -d&lt;/code&gt;.&lt;/p&gt;
+&lt;h2 id=&#34;tip-2-set-your-own-rules-for-service-ids-and-port-ranges&#34;&gt;Tip 2: Set Your Own Rules for Service IDs and Port Ranges&lt;/h2&gt;
+&lt;p&gt;Divide port ranges by service type and write down what each port is for in your maintenance notes. For example, the web service above uses &lt;code&gt;18080&lt;/code&gt;, while the database is only reachable inside the container network. When you run into a port conflict later, it is easy to find which service owns it.&lt;/p&gt;
+&lt;h2 id=&#34;tip-3-keep-an-operations-log&#34;&gt;Tip 3: Keep an Operations Log&lt;/h2&gt;
+&lt;p&gt;A short note beats a good memory.&lt;/p&gt;
+&lt;p&gt;You won&amp;rsquo;t log into a home server very often. Once everything works, you rarely SSH in to check on it—until something breaks and you have to debug it.&lt;/p&gt;
+&lt;p&gt;After a few months, you will forget how you configured the machine. Sure, with Docker you can read each container&amp;rsquo;s &lt;code&gt;docker-compose.yml&lt;/code&gt;, but I still recommend logging every change you make to the server in your own notes.&lt;/p&gt;
+&lt;p&gt;Use a simple format like this:&lt;/p&gt;
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;## Date Time
+- Did action A
+- Did action B
+....
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;For example:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;## Example 14:00
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;- Created a named volume for the file archive service.
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;- Started the container and verified local access.
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;- Recorded test results, backup location, and rollback steps.
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Just like a software changelog, jotting down a few lines after each config change helps you retrace your steps when troubleshooting later. There is a full public example at the end of this post.&lt;/p&gt;
+&lt;h2 id=&#34;tip-4-dont-expose-your-server-to-the-public-internetyou-dont-need-to&#34;&gt;Tip 4: Don&amp;rsquo;t Expose Your Server to the Public Internet—You Don&amp;rsquo;t Need To&lt;/h2&gt;
+&lt;p&gt;Once all your services are up and running, one day when you are away from home, you will suddenly want to check old clips of your cat, show off your 4K movie setup at a friend&amp;rsquo;s house, tweak code on your private home Git server, or read a book from your home Calibre-Web library.&lt;/p&gt;
+&lt;p&gt;Let me be blunt: these are fake needs. None of them are real requirements, and there are already mature ways to solve each one:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Most TP-Link cameras keep recent playback clips by default. You almost never need to watch footage from more than three days ago, and you can just watch it when you get home.&lt;/li&gt;
+&lt;li&gt;For movies, people who really want to watch something will use streaming sites or pay for a membership. Nobody wants to watch your stuttering 4K stream over a tunnel.&lt;/li&gt;
+&lt;li&gt;If you really need to edit code on the go, push it to a private GitHub repo—it has been free for years. If your repo uses Git LFS, pulling it remotely will take forever anyway, so you might as well wait until you are home.&lt;/li&gt;
+&lt;li&gt;For books, keep a copy of scanned PDFs on a cloud drive (like Baidu Netdisk). For EPUB files, just upload them to WeRead.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;If you genuinely need remote access to a home service, check whether you can use a controlled access method first. Admin panels and databases should only ever be reachable locally or on your LAN. At the end of this post, there is an FRP example showing relay setup and port binding.&lt;/p&gt;
+&lt;p&gt;All in all, let your home server sit quietly at home and do its job. When you are outside, enjoy being outside and have fun.&lt;/p&gt;
+&lt;h2 id=&#34;tip-5-no-matter-what-you-tinker-with-dont-break-your-wifes-iqiyi&#34;&gt;Tip 5: No Matter What You Tinker With, Don&amp;rsquo;t Break Your Wife&amp;rsquo;s iQIYI&lt;/h2&gt;
+&lt;p&gt;This tip is not just about home servers. Programmers often have special networking needs—I won&amp;rsquo;t go into details here—and those custom network setups can sometimes be unstable. For the sake of peace at home, always have a backup plan so that if the network goes down, your wife can still watch iQIYI. Most ISP optical modems come with built-in Wi-Fi. Leave it turned on, so if your family says the internet is acting up, they can switch to the modem&amp;rsquo;s Wi-Fi while you fix things.&lt;/p&gt;
+&lt;p&gt;Also, I do not recommend flashing OpenWrt onto your main router. Running too many services on OpenWrt wears the router down faster. After I started running qBittorrent on my home server to download and seed movies, my router got slower and slower and started dropping the connection randomly—though being three years old didn&amp;rsquo;t help either.&lt;/p&gt;
+&lt;p&gt;The safest setup is to buy a stronger box like a NanoPi R4S as your main router, run OpenWrt on it to handle any special services with its stronger CPU, and let your regular Wi-Fi router just be a router.&lt;/p&gt;
+&lt;h2 id=&#34;tip-6-enjoy-your-weekendsdont-deploy-just-for-the-sake-of-deploying&#34;&gt;Tip 6: Enjoy Your Weekends—Don&amp;rsquo;t Deploy Just for the Sake of Deploying&lt;/h2&gt;
+&lt;p&gt;If you are the type who buys a mini PC, installs Linux, and sets up services by hand, never forget: your weekend is supposed to be a weekend.&lt;/p&gt;
+&lt;p&gt;You are probably not a full-time ops engineer. You are likely a developer who knows some Linux commands, can read logs, can spin up Docker, and likes the idea of having a private server.&lt;/p&gt;
+&lt;p&gt;Operations work can be tedious. Your server&amp;rsquo;s hardware might not even handle what you really want to run—or it might be way overkill and feel like a waste. Both happen all the time.&lt;/p&gt;
+&lt;p&gt;Once you follow the first five tips, you will have a home server you actually enjoy. You can grab torrents for big Hollywood movies a week ahead and watch uncut versions on your living room TV. You can clip cute videos of your cat staring at the security camera and post them to Douyin. You can browse old family photos stored locally and feel the peace of mind of owning your own data.&lt;/p&gt;
+&lt;p&gt;Still, go enjoy your weekend. Life goes on without this server. Take a walk, play sports, watch a movie, and spend time with the people who love you. They do not want to watch you scratching your head in front of a black terminal window all weekend like you are still at work.&lt;/p&gt;
+&lt;h1 id=&#34;appendix-home-server-change-log-example&#34;&gt;Appendix: Home Server Change Log Example&lt;/h1&gt;
+&lt;p&gt;Below is a sample using fictional dates, services, and domains as a reference for your own maintenance notes.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Change&lt;/th&gt;
+&lt;th&gt;Verification&lt;/th&gt;
+&lt;th&gt;Rollback&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Created container and named volume for the file archive service&lt;/td&gt;
+&lt;td&gt;Opened the page from an allowed address, uploaded a test file, and read it back&lt;/td&gt;
+&lt;td&gt;Stop the new container and keep the volume&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Backed up the volume before upgrading the file archive service, then updated the image&lt;/td&gt;
+&lt;td&gt;Verified old files can still be read and tested one restore&lt;/td&gt;
+&lt;td&gt;Roll back to the old image; if the data format changed, restore from the pre-upgrade backup&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&#34;optional-example-reaching-a-test-service-through-an-frp-relay&#34;&gt;Optional Example: Reaching a Test Service Through an FRP Relay&lt;/h2&gt;
+&lt;p&gt;Here are two minimal sample configs, assuming a local test service is listening on &lt;code&gt;127.0.0.1:18080&lt;/code&gt;. &lt;code&gt;relay.example.com&lt;/code&gt; is a placeholder domain, and the ports are just for demonstration. In real use, replace them with your own address and set the same unique random token on both sides.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;frps.toml&lt;/code&gt; on the relay server:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-toml&#34; data-lang=&#34;toml&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;bindPort&lt;/span&gt; = &lt;span style=&#34;color:#ae81ff&#34;&gt;17000&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;proxyBindAddr&lt;/span&gt; = &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;127.0.0.1&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;auth&lt;/span&gt;.&lt;span style=&#34;color:#a6e22e&#34;&gt;method&lt;/span&gt; = &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;token&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;auth&lt;/span&gt;.&lt;span style=&#34;color:#a6e22e&#34;&gt;token&lt;/span&gt; = &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;REPLACE_WITH_A_LONG_RANDOM_TOKEN&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;code&gt;frpc.toml&lt;/code&gt; on the home server:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-toml&#34; data-lang=&#34;toml&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;serverAddr&lt;/span&gt; = &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;relay.example.com&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;serverPort&lt;/span&gt; = &lt;span style=&#34;color:#ae81ff&#34;&gt;17000&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;auth&lt;/span&gt;.&lt;span style=&#34;color:#a6e22e&#34;&gt;method&lt;/span&gt; = &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;token&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;auth&lt;/span&gt;.&lt;span style=&#34;color:#a6e22e&#34;&gt;token&lt;/span&gt; = &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;REPLACE_WITH_A_LONG_RANDOM_TOKEN&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;[[&lt;span style=&#34;color:#a6e22e&#34;&gt;proxies&lt;/span&gt;]]
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;name&lt;/span&gt; = &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;example-web&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;type&lt;/span&gt; = &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;tcp&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;localIP&lt;/span&gt; = &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;127.0.0.1&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;localPort&lt;/span&gt; = &lt;span style=&#34;color:#ae81ff&#34;&gt;18080&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;remotePort&lt;/span&gt; = &lt;span style=&#34;color:#ae81ff&#34;&gt;28080&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Test connectivity by visiting &lt;code&gt;http://127.0.0.1:28080/&lt;/code&gt; on the relay server itself. The proxy port in this example only listens on the relay server&amp;rsquo;s loopback address. When shutting it down, stop the client proxy first, then remove any firewall rules on the relay that you no longer need.&lt;/p&gt;
+</content:encoded>
+    </item>
+  </channel>
+</rss>

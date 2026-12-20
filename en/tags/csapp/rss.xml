@@ -1,0 +1,878 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>CSAPP on WindyPath - Study And Practice, Years Of It</title>
+    <link>https://windypath.com/en/tags/csapp/</link>
+    <description>Recent content in CSAPP on WindyPath - Study And Practice, Years Of It</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <copyright>© Windypath 风萧古道 For Chinese Software.</copyright>
+    <lastBuildDate>Sun, 30 Apr 2023 21:08:43 &#43;0800</lastBuildDate>
+    <atom:link href="https://windypath.com/en/tags/csapp/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>CSAPP Chapter 2: Representing and Manipulating Information</title>
+      <link>https://windypath.com/en/posts/csapp_chapter2_representing_manipulating_info/</link>
+      <guid>https://windypath.com/en/posts/csapp_chapter2_representing_manipulating_info/</guid>
+      <pubDate>Sun, 30 Apr 2023 21:08:43 &#43;0800</pubDate>
+      <description>On March 23, 2023, I gave a tech talk at my company based on this post. Before the talk, I reorganized the material and added more details. I have updated this post to include those extra details.</description>
+      <content:encoded>&lt;blockquote&gt;
+&lt;p&gt;On March 23, 2023, I gave a tech talk at my company based on this post. Before the talk, I reorganized the material and added more details. I have updated this post to include those extra details.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h1 id=&#34;what-is-a-binary-number&#34;&gt;What Is a Binary Number?&lt;/h1&gt;
+&lt;ul&gt;
+&lt;li&gt;In daily life we use decimal (base 10), which has digits 0, 1, 2, 3, 4, 5, 6, 7, 8, and 9. When we count past 9, we carry 1 to the next place to get 10, then keep counting up from the ones place: 11, 12, 13, &amp;hellip;, 19.&lt;/li&gt;
+&lt;li&gt;At the lowest level, computers use binary (base 2), which only has 0 and 1. When we count past 1, we also carry 1 to the next place to get &lt;code&gt;10&lt;/code&gt;. Keep in mind that binary &lt;code&gt;10&lt;/code&gt; is not decimal ten—it is decimal two.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h1 id=&#34;how-does-binary-represent-integers&#34;&gt;How Does Binary Represent Integers?&lt;/h1&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;Binary&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;Decimal (Unsigned)&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0000&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0001&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0010&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;2&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0011&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;3&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0100&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;4&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0101&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;5&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0110&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;6&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0111&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;7&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1000&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;8&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1001&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;9&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1010&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;10&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1011&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;11&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1100&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;12&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1101&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;13&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1110&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;14&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1111&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;15&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h1 id=&#34;how-does-binary-represent-negative-numbers&#34;&gt;How Does Binary Represent Negative Numbers?&lt;/h1&gt;
+&lt;h2 id=&#34;sign-magnitude&#34;&gt;Sign-Magnitude&lt;/h2&gt;
+&lt;p&gt;We can use the highest (leftmost) bit as a sign bit, and the remaining bits as the number&amp;rsquo;s magnitude.
+For example, representing -3 in 4-bit sign-magnitude:&lt;/p&gt;
+&lt;p&gt;&lt;span style=&#34;color:red&#34;&gt;—&lt;/span&gt; 3&lt;/p&gt;
+&lt;p&gt;&lt;span style=&#34;color:red&#34;&gt;1&lt;/span&gt; 011&lt;/p&gt;
+&lt;p&gt;The leading &lt;code&gt;1&lt;/code&gt; means negative, and &lt;code&gt;011&lt;/code&gt; means &lt;code&gt;3&lt;/code&gt;. Put together, you get &lt;code&gt;-3&lt;/code&gt;.
+So what is wrong with this approach?&lt;/p&gt;
+&lt;h3 id=&#34;problems-with-sign-magnitude&#34;&gt;Problems With Sign-Magnitude&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Both &lt;code&gt;0000&lt;/code&gt; and &lt;code&gt;1000&lt;/code&gt; represent &lt;code&gt;0&lt;/code&gt;—one is &lt;code&gt;+0&lt;/code&gt; and the other is &lt;code&gt;-0&lt;/code&gt;. That does not match how zero works.&lt;/li&gt;
+&lt;li&gt;Addition and subtraction break. Look at &lt;code&gt;1 (0001) + (-3) (1011) = -4 (1100)&lt;/code&gt;:
+  0001
++1011
+-&amp;mdash;&amp;mdash;-
+  1100&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;So how should we represent negative numbers in binary so addition and subtraction work properly?&lt;/p&gt;
+&lt;h2 id=&#34;twos-complement&#34;&gt;Two&amp;rsquo;s Complement&lt;/h2&gt;
+&lt;p&gt;Think of a clock to understand two&amp;rsquo;s complement.&lt;/p&gt;
+&lt;p&gt;How many ways can you move the red hand from &lt;code&gt;8&lt;/code&gt; to &lt;code&gt;6&lt;/code&gt;?
+&lt;img loading=&#34;lazy&#34; src=&#34;https://windypath.com/images/csapp_chapter2_clock1.png&#34; alt=&#34;&#34;  /&gt;
+
+There are two ways, as shown below:
+&lt;img loading=&#34;lazy&#34; src=&#34;https://windypath.com/images/csapp_chapter2_clock2.png&#34; alt=&#34;&#34;  /&gt;
+
+To move the hand from &lt;code&gt;8&lt;/code&gt; (red) to &lt;code&gt;6&lt;/code&gt; (green), you can:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Turn it counter-clockwise from &lt;code&gt;8&lt;/code&gt; to &lt;code&gt;6&lt;/code&gt; (blue). That is &lt;code&gt;8 - 2 = 6&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Turn it clockwise from &lt;code&gt;8&lt;/code&gt; to &lt;code&gt;6&lt;/code&gt; (yellow). That is &lt;code&gt;8 + 10 = 18&lt;/code&gt;, and since a clock only has 12 hours, &lt;code&gt;18 - 12 = 6&lt;/code&gt;.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;The idea behind two&amp;rsquo;s complement subtraction is: &lt;strong&gt;do subtraction using addition by adding a number that wraps past the upper limit, letting the highest bit drop off.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Just like a clock hand that can only turn clockwise, you can still reach any earlier hour by turning it further forward until it wraps around.&lt;/p&gt;
+&lt;h3 id=&#34;trying-arithmetic-with-twos-complement&#34;&gt;Trying Arithmetic With Two&amp;rsquo;s Complement&lt;/h3&gt;
+&lt;p&gt;Try solving this equation: &lt;code&gt;1 + x = 0&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;  0001&lt;/p&gt;
+&lt;p&gt;+      x&lt;/p&gt;
+&lt;p&gt;-&amp;mdash;&amp;mdash;&amp;ndash;&lt;/p&gt;
+&lt;p&gt;  0000&lt;/p&gt;
+&lt;p&gt;If &lt;code&gt;x&lt;/code&gt; can only be positive, there is no solution.
+However, if we allow a 5th bit &lt;code&gt;1&lt;/code&gt; that gets dropped, we can solve it:&lt;/p&gt;
+&lt;p&gt;  0001&lt;/p&gt;
+&lt;p&gt;+      x&lt;/p&gt;
+&lt;p&gt;-&amp;mdash;&amp;mdash;&amp;ndash;&lt;/p&gt;
+&lt;p&gt;&lt;span style=&#34;color: blue&#34;&gt;1&lt;/span&gt;0000&lt;/p&gt;
+&lt;p&gt;That gives &lt;code&gt;x = 1111&lt;/code&gt;.
+From this, we see: &lt;strong&gt;decimal &lt;code&gt;-1&lt;/code&gt; can be represented as binary &lt;code&gt;1111&lt;/code&gt;.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Let&amp;rsquo;s try another one:
+&lt;code&gt;2 + x = -1&lt;/code&gt; (decimal)&lt;/p&gt;
+&lt;p&gt;  0010&lt;/p&gt;
+&lt;p&gt;+      x&lt;/p&gt;
+&lt;p&gt;-&amp;mdash;&amp;mdash;&amp;ndash;&lt;/p&gt;
+&lt;p&gt;  1111&lt;/p&gt;
+&lt;p&gt;In binary, &lt;code&gt;1111 &amp;gt; 0010&lt;/code&gt;, so we don&amp;rsquo;t even need a 5th bit. We directly get &lt;code&gt;x = 1101&lt;/code&gt;, which represents decimal &lt;code&gt;-3&lt;/code&gt;.&lt;/p&gt;
+&lt;h3 id=&#34;notice-the-pattern&#34;&gt;Notice the Pattern?&lt;/h3&gt;
+&lt;p&gt;So far we have found four binary-to-decimal pairs:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;Binary&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;Decimal&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1111&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;-1&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0001&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1101&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;-3&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0011&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;3&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Notice that &lt;strong&gt;to get the positive magnitude of a negative two&amp;rsquo;s complement number, invert all the bits and add 1.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;For example, &lt;code&gt;-3&lt;/code&gt; is &lt;code&gt;1101&lt;/code&gt;. Invert the bits to get &lt;code&gt;0010&lt;/code&gt;, then add &lt;code&gt;1&lt;/code&gt; to get &lt;code&gt;0011&lt;/code&gt;, which is &lt;code&gt;3&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;The key reason this works is that we fixed the integer width to 4 bits, so any 5th bit simply overflows and disappears.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Question: In 4-bit two&amp;rsquo;s complement, does every number have a valid opposite (negation)?&lt;/p&gt;
+&lt;p&gt;Answer: No. Binary &lt;code&gt;1000&lt;/code&gt; (&lt;code&gt;-8&lt;/code&gt;) cannot be negated in 4 bits because &lt;code&gt;+8&lt;/code&gt; does not fit.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Here is the full 4-bit table for both unsigned and two&amp;rsquo;s complement integers:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;Binary&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;Decimal (Unsigned)&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;Decimal (Two&amp;rsquo;s Complement)&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0000&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0001&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0010&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;2&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;2&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0011&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;3&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;3&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0100&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;4&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;4&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0101&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;5&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;5&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0110&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;6&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;6&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0111&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;7&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;7&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1000&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;8&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;-8&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1001&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;9&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;-7&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1010&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;10&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;-6&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1011&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;11&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;-5&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1100&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;12&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;-4&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1101&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;13&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;-3&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1110&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;14&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;-2&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1111&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;15&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;-1&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id=&#34;another-way-to-understand-twos-complement&#34;&gt;Another Way to Understand Two&amp;rsquo;s Complement&lt;/h3&gt;
+&lt;p&gt;You can negate a number by inverting its bits and adding 1, but there is an even cleaner way to understand two&amp;rsquo;s complement.
+Suppose we use 5 bits:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;Bit Index&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;4&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;3&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;2&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;1&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;0&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;Decimal Value&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;Bit Weight&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;-16&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;8&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;4&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;2&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;Binary #1&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;13&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;Binary #2&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;-3&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;Binary #3&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;-1&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;Binary #4&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;15&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;In 5-bit two&amp;rsquo;s complement, the highest bit (bit 4) has a negative weight of &lt;code&gt;-16&lt;/code&gt;, while bits 0 through 3 have weights &lt;code&gt;1, 2, 4, 8&lt;/code&gt;. Multiply each bit by its weight and add them up to get the decimal value.
+For Binary #1: &lt;code&gt;0*(-16) + 1*8 + 1*4 + 0*2 + 1*1 = 13&lt;/code&gt;.
+For Binary #2: &lt;code&gt;1*(-16) + 1*8 + 1*4 + 0*2 + 1*1 = -3&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Now we know &lt;code&gt;-3&lt;/code&gt; in 5-bit two&amp;rsquo;s complement is &lt;code&gt;11101&lt;/code&gt;, and &lt;code&gt;+3&lt;/code&gt; is &lt;code&gt;00011&lt;/code&gt;.
+Using the &amp;ldquo;invert and add 1&amp;rdquo; rule also converts &lt;code&gt;-3&lt;/code&gt; to &lt;code&gt;+3&lt;/code&gt;: &lt;code&gt;~11101 + 1 = 00010 + 1 = 00011&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Two neat takeaways:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;To get the smallest possible two&amp;rsquo;s complement number, set the sign bit to &lt;code&gt;1&lt;/code&gt; and all other bits to &lt;code&gt;0&lt;/code&gt;.
+For 5 bits, that is &lt;code&gt;-16&lt;/code&gt; (&lt;code&gt;10000&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;To get &lt;code&gt;-1&lt;/code&gt;, set every bit to &lt;code&gt;1&lt;/code&gt;. You can get &lt;code&gt;-1&lt;/code&gt; directly by taking the bitwise NOT of &lt;code&gt;0&lt;/code&gt;.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h1 id=&#34;binary-addition-and-multiplication&#34;&gt;Binary Addition and Multiplication&lt;/h1&gt;
+&lt;h2 id=&#34;binary-addition&#34;&gt;Binary Addition&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Binary addition follows the exact same rule as decimal: when a column adds up to more than 1, carry 1 to the next column.&lt;/li&gt;
+&lt;li&gt;Both unsigned and two&amp;rsquo;s complement numbers are added bit by bit.&lt;/li&gt;
+&lt;li&gt;Without overflow, here is 4-bit unsigned &lt;code&gt;4 + 6 = 10&lt;/code&gt;:&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;  0100&lt;/p&gt;
+&lt;p&gt;+0110&lt;/p&gt;
+&lt;p&gt;-&amp;mdash;&amp;mdash;&amp;ndash;&lt;/p&gt;
+&lt;p&gt;  1010&lt;/p&gt;
+&lt;h2 id=&#34;addition-overflow&#34;&gt;Addition Overflow&lt;/h2&gt;
+&lt;p&gt;Now look at adding two 4-bit unsigned numbers that overflow:&lt;/p&gt;
+&lt;p&gt;  1000&lt;/p&gt;
+&lt;p&gt;+1000&lt;/p&gt;
+&lt;p&gt;-&amp;mdash;&amp;mdash;&amp;ndash;&lt;/p&gt;
+&lt;p&gt; 10000&lt;/p&gt;
+&lt;p&gt;The highest bit &lt;code&gt;1&lt;/code&gt; is dropped, leaving &lt;code&gt;0000&lt;/code&gt;, so the computer returns &lt;code&gt;0&lt;/code&gt;.&lt;/p&gt;
+&lt;h2 id=&#34;binary-multiplication&#34;&gt;Binary Multiplication&lt;/h2&gt;
+&lt;p&gt;Binary multiplication works just like decimal multiplication.&lt;/p&gt;
+&lt;h3 id=&#34;decimal-multiplication&#34;&gt;Decimal Multiplication&lt;/h3&gt;
+&lt;p&gt;  12&lt;/p&gt;
+&lt;p&gt;x 34&lt;/p&gt;
+&lt;p&gt;-&amp;mdash;&amp;mdash;&amp;ndash;&lt;/p&gt;
+&lt;p&gt;  48&lt;/p&gt;
+&lt;p&gt;36&lt;/p&gt;
+&lt;p&gt;-&amp;mdash;&amp;mdash;&amp;ndash;&lt;/p&gt;
+&lt;p&gt; 408&lt;/p&gt;
+&lt;h3 id=&#34;binary-multiplication-1&#34;&gt;Binary Multiplication&lt;/h3&gt;
+&lt;p&gt;   0011&lt;/p&gt;
+&lt;p&gt;x 0101&lt;/p&gt;
+&lt;p&gt;-&amp;mdash;&amp;mdash;&amp;ndash;&lt;/p&gt;
+&lt;p&gt;   0011&lt;/p&gt;
+&lt;p&gt;0011&lt;/p&gt;
+&lt;p&gt;-&amp;mdash;&amp;mdash;&amp;ndash;&lt;/p&gt;
+&lt;p&gt; 001111&lt;/p&gt;
+&lt;p&gt;Because of the 4-bit limit, overflow occurs and the leading &lt;code&gt;00&lt;/code&gt; bits are dropped.&lt;/p&gt;
+&lt;h1 id=&#34;bitwise-left-shift-and-right-shift&#34;&gt;Bitwise Left Shift and Right Shift&lt;/h1&gt;
+&lt;h2 id=&#34;left-shift&#34;&gt;Left Shift&lt;/h2&gt;
+&lt;p&gt;The left shift operator (&lt;code&gt;&amp;lt;&amp;lt;&lt;/code&gt;) shifts the bits of the first operand to the left by the number of positions given by the second operand, filling the empty spaces on the right with zeros:
+&lt;img loading=&#34;lazy&#34; src=&#34;https://windypath.com/images/csapp_lshift.gif&#34; alt=&#34;&#34;  /&gt;
+
+As shown above, &lt;code&gt;100111 &amp;lt;&amp;lt; 1&lt;/code&gt; shifts left and pads a &lt;code&gt;0&lt;/code&gt; on the right, giving &lt;code&gt;1001110&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;For unsigned binary numbers, shifting left by &lt;code&gt;n&lt;/code&gt; bits is the same as multiplying by 2&lt;sup&gt;n&lt;/sup&gt; (assuming no overflow).&lt;/p&gt;
+&lt;h2 id=&#34;losing-high-bits-on-left-shift&#34;&gt;Losing High Bits on Left Shift&lt;/h2&gt;
+&lt;p&gt;Because integers have a fixed bit width, any bits pushed past the left edge are lost:
+&lt;img loading=&#34;lazy&#34; src=&#34;https://windypath.com/images/csapp_lshift_masked.gif&#34; alt=&#34;&#34;  /&gt;
+&lt;/p&gt;
+&lt;p&gt;In this 8-bit number, shifting left by 1 drops the leftmost &lt;code&gt;1&lt;/code&gt; and pads a &lt;code&gt;0&lt;/code&gt; on the right.&lt;/p&gt;
+&lt;h2 id=&#34;logical-right-shift&#34;&gt;Logical Right Shift&lt;/h2&gt;
+&lt;p&gt;A logical right shift (also called unsigned or zero-fill right shift) shifts all bits—including the sign bit—to the right and fills the left side with zeros:&lt;/p&gt;
+&lt;p&gt;&lt;img loading=&#34;lazy&#34; src=&#34;https://windypath.com/images/csapp_rshift_logical.gif&#34; alt=&#34;&#34;  /&gt;
+&lt;/p&gt;
+&lt;h2 id=&#34;arithmetic-right-shift&#34;&gt;Arithmetic Right Shift&lt;/h2&gt;
+&lt;p&gt;An arithmetic right shift (signed right shift) preserves the sign by copying the sign bit into the newly opened positions on the left:
+&lt;img loading=&#34;lazy&#34; src=&#34;https://windypath.com/images/csapp_rshift_arithmetic.gif&#34; alt=&#34;&#34;  /&gt;
+&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;After shifting right by 1, the sign bit on the left is copied, so a negative number stays negative.&lt;/li&gt;
+&lt;li&gt;For two&amp;rsquo;s complement numbers, an arithmetic right shift by &lt;code&gt;n&lt;/code&gt; bits divides by 2&lt;sup&gt;n&lt;/sup&gt; (rounding down). For example, &lt;code&gt;1100 (-4) &amp;gt;&amp;gt; 1 = 1110 (-2)&lt;/code&gt; and &lt;code&gt;1100 &amp;gt;&amp;gt; 2 = 1111 (-1)&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;shift-counts-are-often-taken-modulo-word-size&#34;&gt;Shift Counts Are Often Taken Modulo Word Size&lt;/h2&gt;
+&lt;p&gt;Source: &lt;a href=&#34;https://www.jianshu.com/p/304bfdda6b6a&#34;&gt;https://www.jianshu.com/p/304bfdda6b6a&lt;/a&gt;
+When controlling hardware, you often turn specific bits on/off or check their state using bitwise operators.&lt;/p&gt;
+&lt;p&gt;Here is a classic interview question:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-C&#34; data-lang=&#34;C&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#66d9ef&#34;&gt;int&lt;/span&gt; a &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;1&lt;/span&gt;, b &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;32&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;print&lt;/span&gt;(&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;%d, %d&amp;#34;&lt;/span&gt;, a&lt;span style=&#34;color:#f92672&#34;&gt;&amp;lt;&amp;lt;&lt;/span&gt;b, &lt;span style=&#34;color:#ae81ff&#34;&gt;1&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;&amp;lt;&amp;lt;&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;32&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;The output is &lt;code&gt;1, 0&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;a &amp;lt;&amp;lt; b&lt;/code&gt; produces &lt;code&gt;1&lt;/code&gt; because at runtime the hardware takes &lt;code&gt;b % 32&lt;/code&gt; (which is &lt;code&gt;0&lt;/code&gt;) before shifting.&lt;/p&gt;
+&lt;h1 id=&#34;boolean-algebra&#34;&gt;Boolean Algebra&lt;/h1&gt;
+&lt;p&gt;Bitwise Boolean operations are AND (&lt;code&gt;&amp;amp;&lt;/code&gt;), OR (&lt;code&gt;|&lt;/code&gt;), NOT (&lt;code&gt;~&lt;/code&gt;), and XOR (&lt;code&gt;^&lt;/code&gt;).
+As a reminder (even though it has been said a million times): &lt;code&gt;&amp;amp;&lt;/code&gt; is not &lt;code&gt;&amp;amp;&amp;amp;&lt;/code&gt;, &lt;code&gt;|&lt;/code&gt; is not &lt;code&gt;||&lt;/code&gt;, and &lt;code&gt;~&lt;/code&gt; is not unary minus &lt;code&gt;-&lt;/code&gt;.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Bitwise AND&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;False if either bit is 0:&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;0 &amp;amp; 0 = 0&lt;/code&gt;; &lt;code&gt;1 &amp;amp; 0 = 0&lt;/code&gt;; &lt;code&gt;0 &amp;amp; 1 = 0&lt;/code&gt;; &lt;code&gt;1 &amp;amp; 1 = 1&lt;/code&gt;.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Bitwise OR&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;True if either bit is 1:&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;0 | 0 = 0&lt;/code&gt;; &lt;code&gt;1 | 0 = 1&lt;/code&gt;; &lt;code&gt;0 | 1 = 1&lt;/code&gt;; &lt;code&gt;1 | 1 = 1&lt;/code&gt;.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Bitwise NOT&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;code&gt;~1 = 0&lt;/code&gt;; &lt;code&gt;~0 = 1&lt;/code&gt;.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Bitwise XOR&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;0 if the bits are the same, 1 if they are different:&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;0 ^ 0 = 0&lt;/code&gt;; &lt;code&gt;1 ^ 0 = 1&lt;/code&gt;; &lt;code&gt;0 ^ 1 = 1&lt;/code&gt;; &lt;code&gt;1 ^ 1 = 0&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Two interesting tricks:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;XOR property: &lt;code&gt;a ^ a = 0&lt;/code&gt;, and &lt;code&gt;(a ^ b) ^ a = b&lt;/code&gt; (because &lt;code&gt;0 ^ b = b&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;(x | -x) &amp;gt;&amp;gt; 31&lt;/code&gt; gives &lt;code&gt;0&lt;/code&gt; when &lt;code&gt;x&lt;/code&gt; is &lt;code&gt;0&lt;/code&gt;, and &lt;code&gt;-1&lt;/code&gt; when &lt;code&gt;x&lt;/code&gt; is non-zero.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h1 id=&#34;little-endian-and-big-endian-byte-order&#34;&gt;Little-Endian and Big-Endian Byte Order&lt;/h1&gt;
+&lt;p&gt;An easy way to remember this is with the number &lt;code&gt;0x12345678&lt;/code&gt;, looking at memory addresses from lowest to highest (left to right):
+Big-endian stores it as: &lt;code&gt;12 34 56 78&lt;/code&gt;
+Little-endian stores it as: &lt;code&gt;78 56 34 12&lt;/code&gt;&lt;/p&gt;
+&lt;h1 id=&#34;the-unsigned-int-trap-in-c&#34;&gt;The &lt;code&gt;unsigned int&lt;/code&gt; Trap in C&lt;/h1&gt;
+&lt;p&gt;Since array lengths are always &lt;code&gt;&amp;gt;= 0&lt;/code&gt;, some people use &lt;code&gt;unsigned int&lt;/code&gt; to get an extra bit of range. In C, &lt;code&gt;size_t&lt;/code&gt; is defined as &lt;code&gt;long unsigned int&lt;/code&gt;.
+However, using an unsigned loop variable can cause subtle bugs that are easy to miss.&lt;/p&gt;
+&lt;p&gt;Normal working code:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-C&#34; data-lang=&#34;C&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;   
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;int&lt;/span&gt; a[&lt;span style=&#34;color:#ae81ff&#34;&gt;5&lt;/span&gt;] &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; { &lt;span style=&#34;color:#ae81ff&#34;&gt;1&lt;/span&gt;, &lt;span style=&#34;color:#ae81ff&#34;&gt;2&lt;/span&gt;, &lt;span style=&#34;color:#ae81ff&#34;&gt;3&lt;/span&gt;, &lt;span style=&#34;color:#ae81ff&#34;&gt;4&lt;/span&gt;, &lt;span style=&#34;color:#ae81ff&#34;&gt;5&lt;/span&gt; };
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;int&lt;/span&gt; cnt &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;5&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#a6e22e&#34;&gt;printf&lt;/span&gt;(&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;show values&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;\n&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;for&lt;/span&gt; (&lt;span style=&#34;color:#66d9ef&#34;&gt;int&lt;/span&gt; j &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;0&lt;/span&gt;;j &lt;span style=&#34;color:#f92672&#34;&gt;&amp;lt;&lt;/span&gt; cnt;j&lt;span style=&#34;color:#f92672&#34;&gt;++&lt;/span&gt;) {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        &lt;span style=&#34;color:#a6e22e&#34;&gt;printf&lt;/span&gt;(&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;a[%d]=%d&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;\n&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&lt;/span&gt;, j, a[j]);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    }
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;int&lt;/span&gt; i;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#a6e22e&#34;&gt;printf&lt;/span&gt;(&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;start loop&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;\n&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;for&lt;/span&gt; (i &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; cnt &lt;span style=&#34;color:#f92672&#34;&gt;-&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;2&lt;/span&gt;;i &lt;span style=&#34;color:#f92672&#34;&gt;&amp;gt;=&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;0&lt;/span&gt;;i&lt;span style=&#34;color:#f92672&#34;&gt;--&lt;/span&gt;) {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        &lt;span style=&#34;color:#a6e22e&#34;&gt;printf&lt;/span&gt;(&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;in loop,%u %u&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;\n&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&lt;/span&gt;, i, cnt);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        a[i] &lt;span style=&#34;color:#f92672&#34;&gt;+=&lt;/span&gt; a[i&lt;span style=&#34;color:#f92672&#34;&gt;+&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;1&lt;/span&gt;];
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    }
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#a6e22e&#34;&gt;printf&lt;/span&gt;(&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;end loop&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;\n&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#a6e22e&#34;&gt;printf&lt;/span&gt;(&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;show values&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;\n&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;for&lt;/span&gt; (&lt;span style=&#34;color:#66d9ef&#34;&gt;int&lt;/span&gt; j &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;0&lt;/span&gt;;j &lt;span style=&#34;color:#f92672&#34;&gt;&amp;lt;&lt;/span&gt; cnt;j&lt;span style=&#34;color:#f92672&#34;&gt;++&lt;/span&gt;) {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        &lt;span style=&#34;color:#a6e22e&#34;&gt;printf&lt;/span&gt;(&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;a[%d]=%d&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;\n&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&lt;/span&gt;, j, a[j]);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    }
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;This code takes a 5-element array &lt;code&gt;a&lt;/code&gt; and accumulates sums from back to front, so &lt;code&gt;a[0]&lt;/code&gt; ends up holding the total sum of all elements.&lt;/p&gt;
+&lt;p&gt;Output:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-shell&#34; data-lang=&#34;shell&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;show values
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;a&lt;span style=&#34;color:#f92672&#34;&gt;[&lt;/span&gt;0&lt;span style=&#34;color:#f92672&#34;&gt;]=&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;a&lt;span style=&#34;color:#f92672&#34;&gt;[&lt;/span&gt;1&lt;span style=&#34;color:#f92672&#34;&gt;]=&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;2&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;a&lt;span style=&#34;color:#f92672&#34;&gt;[&lt;/span&gt;2&lt;span style=&#34;color:#f92672&#34;&gt;]=&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;3&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;a&lt;span style=&#34;color:#f92672&#34;&gt;[&lt;/span&gt;3&lt;span style=&#34;color:#f92672&#34;&gt;]=&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;4&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;a&lt;span style=&#34;color:#f92672&#34;&gt;[&lt;/span&gt;4&lt;span style=&#34;color:#f92672&#34;&gt;]=&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;5&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;start loop
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;in loop,3 &lt;span style=&#34;color:#ae81ff&#34;&gt;5&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;in loop,2 &lt;span style=&#34;color:#ae81ff&#34;&gt;5&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;in loop,1 &lt;span style=&#34;color:#ae81ff&#34;&gt;5&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;in loop,0 &lt;span style=&#34;color:#ae81ff&#34;&gt;5&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;end loop
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;show values
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;a&lt;span style=&#34;color:#f92672&#34;&gt;[&lt;/span&gt;0&lt;span style=&#34;color:#f92672&#34;&gt;]=&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;15&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;a&lt;span style=&#34;color:#f92672&#34;&gt;[&lt;/span&gt;1&lt;span style=&#34;color:#f92672&#34;&gt;]=&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;14&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;a&lt;span style=&#34;color:#f92672&#34;&gt;[&lt;/span&gt;2&lt;span style=&#34;color:#f92672&#34;&gt;]=&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;12&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;a&lt;span style=&#34;color:#f92672&#34;&gt;[&lt;/span&gt;3&lt;span style=&#34;color:#f92672&#34;&gt;]=&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;9&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;a&lt;span style=&#34;color:#f92672&#34;&gt;[&lt;/span&gt;4&lt;span style=&#34;color:#f92672&#34;&gt;]=&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;5&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Now what happens if we change &lt;code&gt;int i&lt;/code&gt; to &lt;code&gt;size_t i&lt;/code&gt;?
+Broken code:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-C&#34; data-lang=&#34;C&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;   
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;int&lt;/span&gt; a[&lt;span style=&#34;color:#ae81ff&#34;&gt;5&lt;/span&gt;] &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; { &lt;span style=&#34;color:#ae81ff&#34;&gt;1&lt;/span&gt;, &lt;span style=&#34;color:#ae81ff&#34;&gt;2&lt;/span&gt;, &lt;span style=&#34;color:#ae81ff&#34;&gt;3&lt;/span&gt;, &lt;span style=&#34;color:#ae81ff&#34;&gt;4&lt;/span&gt;, &lt;span style=&#34;color:#ae81ff&#34;&gt;5&lt;/span&gt; };
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;int&lt;/span&gt; cnt &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;5&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#a6e22e&#34;&gt;printf&lt;/span&gt;(&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;show values&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;\n&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;for&lt;/span&gt; (&lt;span style=&#34;color:#66d9ef&#34;&gt;int&lt;/span&gt; j &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;0&lt;/span&gt;;j &lt;span style=&#34;color:#f92672&#34;&gt;&amp;lt;&lt;/span&gt; cnt;j&lt;span style=&#34;color:#f92672&#34;&gt;++&lt;/span&gt;) {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        &lt;span style=&#34;color:#a6e22e&#34;&gt;printf&lt;/span&gt;(&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;a[%d]=%d&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;\n&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&lt;/span&gt;, j, a[j]);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    }
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;size_t&lt;/span&gt; i;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#a6e22e&#34;&gt;printf&lt;/span&gt;(&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;start loop&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;\n&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;for&lt;/span&gt; (i &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; cnt &lt;span style=&#34;color:#f92672&#34;&gt;-&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;2&lt;/span&gt;;i &lt;span style=&#34;color:#f92672&#34;&gt;&amp;gt;=&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;0&lt;/span&gt;;i&lt;span style=&#34;color:#f92672&#34;&gt;--&lt;/span&gt;) {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        &lt;span style=&#34;color:#a6e22e&#34;&gt;printf&lt;/span&gt;(&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;in loop,%u %u&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;\n&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&lt;/span&gt;, i, cnt);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        a[i] &lt;span style=&#34;color:#f92672&#34;&gt;+=&lt;/span&gt; a[i&lt;span style=&#34;color:#f92672&#34;&gt;+&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;1&lt;/span&gt;];
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    }
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#a6e22e&#34;&gt;printf&lt;/span&gt;(&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;end loop&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;\n&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#a6e22e&#34;&gt;printf&lt;/span&gt;(&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;show values&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;\n&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;for&lt;/span&gt; (&lt;span style=&#34;color:#66d9ef&#34;&gt;int&lt;/span&gt; j &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;0&lt;/span&gt;;j &lt;span style=&#34;color:#f92672&#34;&gt;&amp;lt;&lt;/span&gt; cnt;j&lt;span style=&#34;color:#f92672&#34;&gt;++&lt;/span&gt;) {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        &lt;span style=&#34;color:#a6e22e&#34;&gt;printf&lt;/span&gt;(&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;a[%d]=%d&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;\n&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&lt;/span&gt;, j, a[j]);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    }
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Output:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-shell&#34; data-lang=&#34;shell&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;show values
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;a&lt;span style=&#34;color:#f92672&#34;&gt;[&lt;/span&gt;0&lt;span style=&#34;color:#f92672&#34;&gt;]=&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;a&lt;span style=&#34;color:#f92672&#34;&gt;[&lt;/span&gt;1&lt;span style=&#34;color:#f92672&#34;&gt;]=&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;2&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;a&lt;span style=&#34;color:#f92672&#34;&gt;[&lt;/span&gt;2&lt;span style=&#34;color:#f92672&#34;&gt;]=&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;3&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;a&lt;span style=&#34;color:#f92672&#34;&gt;[&lt;/span&gt;3&lt;span style=&#34;color:#f92672&#34;&gt;]=&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;4&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;a&lt;span style=&#34;color:#f92672&#34;&gt;[&lt;/span&gt;4&lt;span style=&#34;color:#f92672&#34;&gt;]=&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;5&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;start loop
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;in loop,3 &lt;span style=&#34;color:#ae81ff&#34;&gt;5&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;in loop,2 &lt;span style=&#34;color:#ae81ff&#34;&gt;5&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;in loop,1 &lt;span style=&#34;color:#ae81ff&#34;&gt;5&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;in loop,0 &lt;span style=&#34;color:#ae81ff&#34;&gt;5&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;in loop,4294967295 &lt;span style=&#34;color:#ae81ff&#34;&gt;5&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;in loop,4294967294 &lt;span style=&#34;color:#ae81ff&#34;&gt;5&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Segmentation fault &lt;span style=&#34;color:#f92672&#34;&gt;(&lt;/span&gt;core dumped&lt;span style=&#34;color:#f92672&#34;&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;As explained in &lt;a href=&#34;https://blog.csdn.net/wang93IT/article/details/72782379&#34;&gt;this CSDN post&lt;/a&gt;:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;In C/C++, accessing invalid memory at runtime triggers &lt;code&gt;Segmentation fault (core dumped)&lt;/code&gt;.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;When &lt;code&gt;i&lt;/code&gt; reaches &lt;code&gt;0&lt;/code&gt;, &lt;code&gt;i--&lt;/code&gt; wraps around to a huge positive number. Then &lt;code&gt;a[i]&lt;/code&gt; reads invalid memory and crashes.
+The simplest fix is not using &lt;code&gt;size_t&lt;/code&gt; (or any unsigned type) as a countdown loop index. But what if the array is huge, since &lt;code&gt;sizeof()&lt;/code&gt; itself returns &lt;code&gt;size_t&lt;/code&gt;?&lt;/p&gt;
+&lt;p&gt;In the CSAPP lectures, the professor gave a clever fix, even if it looks a bit unusual at first:
+Fixed code:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-C&#34; data-lang=&#34;C&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;   
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;int&lt;/span&gt; a[&lt;span style=&#34;color:#ae81ff&#34;&gt;5&lt;/span&gt;] &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; { &lt;span style=&#34;color:#ae81ff&#34;&gt;1&lt;/span&gt;, &lt;span style=&#34;color:#ae81ff&#34;&gt;2&lt;/span&gt;, &lt;span style=&#34;color:#ae81ff&#34;&gt;3&lt;/span&gt;, &lt;span style=&#34;color:#ae81ff&#34;&gt;4&lt;/span&gt;, &lt;span style=&#34;color:#ae81ff&#34;&gt;5&lt;/span&gt; };
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;int&lt;/span&gt; cnt &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;5&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#a6e22e&#34;&gt;printf&lt;/span&gt;(&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;show values&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;\n&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;for&lt;/span&gt; (&lt;span style=&#34;color:#66d9ef&#34;&gt;int&lt;/span&gt; j &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;0&lt;/span&gt;;j &lt;span style=&#34;color:#f92672&#34;&gt;&amp;lt;&lt;/span&gt; cnt;j&lt;span style=&#34;color:#f92672&#34;&gt;++&lt;/span&gt;) {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        &lt;span style=&#34;color:#a6e22e&#34;&gt;printf&lt;/span&gt;(&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;a[%d]=%d&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;\n&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&lt;/span&gt;, j, a[j]);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    }
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;size_t&lt;/span&gt; i;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#a6e22e&#34;&gt;printf&lt;/span&gt;(&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;start loop&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;\n&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;for&lt;/span&gt; (i &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; cnt &lt;span style=&#34;color:#f92672&#34;&gt;-&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;2&lt;/span&gt;;i &lt;span style=&#34;color:#f92672&#34;&gt;&amp;lt;&lt;/span&gt; cnt;i&lt;span style=&#34;color:#f92672&#34;&gt;--&lt;/span&gt;) {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        &lt;span style=&#34;color:#a6e22e&#34;&gt;printf&lt;/span&gt;(&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;in loop,%u %u&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;\n&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&lt;/span&gt;, i, cnt);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        a[i] &lt;span style=&#34;color:#f92672&#34;&gt;+=&lt;/span&gt; a[i&lt;span style=&#34;color:#f92672&#34;&gt;+&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;1&lt;/span&gt;];
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    }
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#a6e22e&#34;&gt;printf&lt;/span&gt;(&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;end loop&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;\n&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#a6e22e&#34;&gt;printf&lt;/span&gt;(&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;show values&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;\n&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#66d9ef&#34;&gt;for&lt;/span&gt; (&lt;span style=&#34;color:#66d9ef&#34;&gt;int&lt;/span&gt; j &lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;0&lt;/span&gt;;j &lt;span style=&#34;color:#f92672&#34;&gt;&amp;lt;&lt;/span&gt; cnt;j&lt;span style=&#34;color:#f92672&#34;&gt;++&lt;/span&gt;) {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        &lt;span style=&#34;color:#a6e22e&#34;&gt;printf&lt;/span&gt;(&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;a[%d]=%d&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;\n&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&lt;/span&gt;, j, a[j]);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    }
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Look closely at the loop condition in &lt;code&gt;for (i = cnt -2;i &amp;lt; cnt;i--)&lt;/code&gt;: it changed from &lt;code&gt;i &amp;gt;= 0&lt;/code&gt; to &lt;code&gt;i &amp;lt; cnt&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Output:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-shell&#34; data-lang=&#34;shell&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;show values
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;a&lt;span style=&#34;color:#f92672&#34;&gt;[&lt;/span&gt;0&lt;span style=&#34;color:#f92672&#34;&gt;]=&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;a&lt;span style=&#34;color:#f92672&#34;&gt;[&lt;/span&gt;1&lt;span style=&#34;color:#f92672&#34;&gt;]=&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;2&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;a&lt;span style=&#34;color:#f92672&#34;&gt;[&lt;/span&gt;2&lt;span style=&#34;color:#f92672&#34;&gt;]=&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;3&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;a&lt;span style=&#34;color:#f92672&#34;&gt;[&lt;/span&gt;3&lt;span style=&#34;color:#f92672&#34;&gt;]=&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;4&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;a&lt;span style=&#34;color:#f92672&#34;&gt;[&lt;/span&gt;4&lt;span style=&#34;color:#f92672&#34;&gt;]=&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;5&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;start loop
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;in loop,3 &lt;span style=&#34;color:#ae81ff&#34;&gt;5&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;in loop,2 &lt;span style=&#34;color:#ae81ff&#34;&gt;5&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;in loop,1 &lt;span style=&#34;color:#ae81ff&#34;&gt;5&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;in loop,0 &lt;span style=&#34;color:#ae81ff&#34;&gt;5&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;end loop
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;show values
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;a&lt;span style=&#34;color:#f92672&#34;&gt;[&lt;/span&gt;0&lt;span style=&#34;color:#f92672&#34;&gt;]=&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;15&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;a&lt;span style=&#34;color:#f92672&#34;&gt;[&lt;/span&gt;1&lt;span style=&#34;color:#f92672&#34;&gt;]=&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;14&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;a&lt;span style=&#34;color:#f92672&#34;&gt;[&lt;/span&gt;2&lt;span style=&#34;color:#f92672&#34;&gt;]=&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;12&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;a&lt;span style=&#34;color:#f92672&#34;&gt;[&lt;/span&gt;3&lt;span style=&#34;color:#f92672&#34;&gt;]=&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;9&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;a&lt;span style=&#34;color:#f92672&#34;&gt;[&lt;/span&gt;4&lt;span style=&#34;color:#f92672&#34;&gt;]=&lt;/span&gt;&lt;span style=&#34;color:#ae81ff&#34;&gt;5&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Now it works cleanly. It takes advantage of unsigned underflow: when &lt;code&gt;0&lt;/code&gt; decrements, it wraps around to a huge number that is no longer &lt;code&gt;&amp;lt; cnt&lt;/code&gt;, ending the loop.&lt;/p&gt;
+&lt;p&gt;Why does subtracting a positive number from unsigned &lt;code&gt;0&lt;/code&gt; produce a huge number?
+Take 5-bit &lt;code&gt;00000&lt;/code&gt; minus &lt;code&gt;1&lt;/code&gt;. You get &lt;code&gt;11111&lt;/code&gt;.
+In two&amp;rsquo;s complement, &lt;code&gt;11111&lt;/code&gt; means &lt;code&gt;-1&lt;/code&gt;. In unsigned representation, &lt;code&gt;11111&lt;/code&gt; is &lt;code&gt;UMax&lt;/code&gt;, the largest unsigned number possible.&lt;/p&gt;
+&lt;h1 id=&#34;floating-point-numbers&#34;&gt;Floating-Point Numbers&lt;/h1&gt;
+&lt;p&gt;&amp;ldquo;Floating point&amp;rdquo; literally means the decimal (binary) point can float to different positions, unlike fixed-point numbers.&lt;/p&gt;
+&lt;h2 id=&#34;what-is-a-fixed-point-number&#34;&gt;What Is a Fixed-Point Number?&lt;/h2&gt;
+&lt;p&gt;In a fixed-point number, the point stays in a fixed spot. Bits to the left represent the integer part, and bits to the right represent the fractional part.&lt;/p&gt;
+&lt;p&gt;Suppose we have 1 byte (8 bits):&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;Binary Bits&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;0&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;1&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;1&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;0&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;0&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;1&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;0&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;0&lt;/th&gt;
+&lt;th&gt;&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;Decimal Weight&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;8&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;4&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;2&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;1&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0.5&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0.25&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0.125&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0.0625&lt;/td&gt;
+&lt;td&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Here, 8 bits represent the fractional number &lt;code&gt;6.25&lt;/code&gt;.&lt;/p&gt;
+&lt;h2 id=&#34;decimal-scientific-notation&#34;&gt;Decimal Scientific Notation&lt;/h2&gt;
+&lt;p&gt;Floating-point numbers work much like decimal scientific notation. Let&amp;rsquo;s review decimal scientific notation first:
+1234 -&amp;gt; 1.234 * 10&lt;sup&gt;3&lt;/sup&gt;
+87.65 -&amp;gt; 8.765 * 10&lt;sup&gt;1&lt;/sup&gt;
+-214.748 -&amp;gt; -2.14748 * 10&lt;sup&gt;2&lt;/sup&gt;
+0.00314 -&amp;gt; 3.14 * 10&lt;sup&gt;-3&lt;/sup&gt;&lt;/p&gt;
+&lt;p&gt;By multiplying by a power of 10, we move the decimal point into a standard form:&lt;/p&gt;
+&lt;p&gt;a * 10&lt;sup&gt;b&lt;/sup&gt;&lt;/p&gt;
+&lt;h2 id=&#34;ieee-754-floating-point-format&#34;&gt;IEEE 754 Floating-Point Format&lt;/h2&gt;
+&lt;p&gt;In IEEE 754, binary fractions use a similar form:
+(-1)&lt;sup&gt;s&lt;/sup&gt; * M * 2&lt;sup&gt;E&lt;/sup&gt;&lt;/p&gt;
+&lt;p&gt;Where:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;s&lt;/code&gt; is the sign bit: &lt;code&gt;0&lt;/code&gt; for positive, &lt;code&gt;1&lt;/code&gt; for negative.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;M&lt;/code&gt; is the significand (mantissa), a binary fraction. For normalized numbers, &lt;code&gt;1 &amp;lt;= M &amp;lt; 2&lt;/code&gt;; for denormalized numbers, &lt;code&gt;0 &amp;lt;= M &amp;lt; 1&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;E&lt;/code&gt; is the exponent, a signed integer.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;decimal-vs-binary-comparison&#34;&gt;Decimal vs. Binary Comparison&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Decimal&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Formula: a * 10&lt;sup&gt;b&lt;/sup&gt;
+Rules: &lt;code&gt;1 ≤ |a| &amp;lt; 10&lt;/code&gt;, &lt;code&gt;b&lt;/code&gt; is an integer.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Binary
+Formula: (-1)&lt;sup&gt;s&lt;/sup&gt; * M * 2&lt;sup&gt;E&lt;/sup&gt;
+Rules:
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;s&lt;/code&gt; is the sign (&lt;code&gt;0&lt;/code&gt; positive, &lt;code&gt;1&lt;/code&gt; negative).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;M&lt;/code&gt; is the significand; for normalized numbers, &lt;code&gt;1 ≤ M &amp;lt; 2&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;E&lt;/code&gt; is the exponent (an integer).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;bit-layout&#34;&gt;Bit Layout&lt;/h2&gt;
+&lt;p&gt;A floating-point number&amp;rsquo;s bits are split into three fields:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;A single sign bit &lt;code&gt;s&lt;/code&gt; directly encodes the sign.&lt;/li&gt;
+&lt;li&gt;An &lt;code&gt;n&lt;/code&gt;-bit fraction field &lt;code&gt;frac&lt;/code&gt; encodes the significand &lt;code&gt;M&lt;/code&gt; (though its exact value also depends on whether &lt;code&gt;exp&lt;/code&gt; is zero).&lt;/li&gt;
+&lt;li&gt;A &lt;code&gt;k&lt;/code&gt;-bit exponent field &lt;code&gt;exp&lt;/code&gt; encodes the exponent &lt;code&gt;E&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img loading=&#34;lazy&#34; src=&#34;https://windypath.com/images/csapp_float_bit.png&#34; alt=&#34;&#34;  /&gt;
+&lt;/p&gt;
+&lt;h2 id=&#34;sign-bit-s&#34;&gt;Sign Bit &lt;code&gt;s&lt;/code&gt;&lt;/h2&gt;
+&lt;p&gt;Formula: (-1)&lt;sup&gt;s&lt;/sup&gt; * M * 2&lt;sup&gt;E&lt;/sup&gt;&lt;/p&gt;
+&lt;p&gt;When &lt;code&gt;s&lt;/code&gt; is &lt;code&gt;0&lt;/code&gt;, the number is positive; when &lt;code&gt;s&lt;/code&gt; is &lt;code&gt;1&lt;/code&gt;, it is negative.&lt;/p&gt;
+&lt;p&gt;Since &lt;code&gt;M ≥ 0&lt;/code&gt;, &lt;code&gt;s&lt;/code&gt; alone controls the sign.&lt;/p&gt;
+&lt;h2 id=&#34;significand-m&#34;&gt;Significand &lt;code&gt;M&lt;/code&gt;&lt;/h2&gt;
+&lt;p&gt;For normalized numbers, &lt;code&gt;1 ≤ M &amp;lt; 2&lt;/code&gt;, so &lt;code&gt;M&lt;/code&gt; always looks like &lt;code&gt;1.xxxxx&lt;/code&gt; in binary, where &lt;code&gt;xxxxx&lt;/code&gt; is the fractional part.&lt;/p&gt;
+&lt;p&gt;IEEE 754 takes advantage of this: since the leading digit is always &lt;code&gt;1&lt;/code&gt;, we don&amp;rsquo;t store it. We only store the fractional bits &lt;code&gt;xxxxx&lt;/code&gt; and add &lt;code&gt;1&lt;/code&gt; back when reading.&lt;/p&gt;
+&lt;p&gt;For example, if &lt;code&gt;M = 1.01(2)&lt;/code&gt;, we only store &lt;code&gt;01(2)&lt;/code&gt; and add &lt;code&gt;1&lt;/code&gt; back when decoding.&lt;/p&gt;
+&lt;p&gt;This saves 1 bit of precision for free.&lt;/p&gt;
+&lt;h3 id=&#34;how-is-m-decoded&#34;&gt;How Is &lt;code&gt;M&lt;/code&gt; Decoded?&lt;/h3&gt;
+&lt;p&gt;&lt;code&gt;M&lt;/code&gt; is stored in the &lt;code&gt;frac&lt;/code&gt; field. To read it, imagine a binary point right in front of &lt;code&gt;frac&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Read the fractional value from &lt;code&gt;frac&lt;/code&gt;, then add &lt;code&gt;1&lt;/code&gt; to get &lt;code&gt;M = 1 + frac&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;For example, when &lt;code&gt;M = 1.75&lt;/code&gt;&lt;sub&gt;(10)&lt;/sub&gt;, &lt;code&gt;frac&lt;/code&gt; is &lt;code&gt;110000...00&lt;/code&gt;&lt;sub&gt;(2)&lt;/sub&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;.110000...00&lt;/code&gt;&lt;sub&gt;(2)&lt;/sub&gt; equals &lt;code&gt;0.75&lt;/code&gt;&lt;sub&gt;(10)&lt;/sub&gt;. Add &lt;code&gt;1&lt;/code&gt; to get &lt;code&gt;1.75&lt;/code&gt;&lt;sub&gt;(10)&lt;/sub&gt;.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;Bit Field&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;Sign &lt;code&gt;s&lt;/code&gt;&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;Exponent &lt;code&gt;exp&lt;/code&gt;&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;Frac bit&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;Frac bit&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;Frac bit&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;Frac bit&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;Decimal Weight&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&amp;hellip;&amp;hellip;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;&amp;hellip;&amp;hellip;&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0.5&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0.25&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0.125&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0.0625&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&#34;exponent-e&#34;&gt;Exponent &lt;code&gt;E&lt;/code&gt;&lt;/h2&gt;
+&lt;p&gt;The exponent &lt;code&gt;E&lt;/code&gt; can be positive, zero, or negative.&lt;/p&gt;
+&lt;p&gt;In IEEE 754, &lt;code&gt;exp&lt;/code&gt; is stored as an unsigned binary integer.&lt;/p&gt;
+&lt;p&gt;With an 8-bit &lt;code&gt;exp&lt;/code&gt;, the unsigned range is &lt;code&gt;0&lt;/code&gt; to &lt;code&gt;255&lt;/code&gt;. To allow negative exponents, IEEE 754 subtracts a midpoint value called the &lt;strong&gt;bias&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;For an 8-bit &lt;code&gt;exp&lt;/code&gt;, the bias is &lt;code&gt;127&lt;/code&gt;.&lt;/p&gt;
+&lt;h3 id=&#34;how-is-e-decoded&#34;&gt;How Is &lt;code&gt;E&lt;/code&gt; Decoded?&lt;/h3&gt;
+&lt;p&gt;Read &lt;code&gt;exp&lt;/code&gt; as an unsigned integer, then subtract the bias:&lt;/p&gt;
+&lt;p&gt;Bias = 2&lt;sup&gt;k-1&lt;/sup&gt; – 1, where &lt;code&gt;k&lt;/code&gt; is the number of bits in &lt;code&gt;exp&lt;/code&gt;. For &lt;code&gt;k = 8&lt;/code&gt;, &lt;code&gt;Bias = 127&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;E = exp – Bias&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;For example, if &lt;code&gt;E = 10&lt;/code&gt; with an 8-bit &lt;code&gt;exp&lt;/code&gt; (&lt;code&gt;Bias = 127&lt;/code&gt;), we store &lt;code&gt;137&lt;/code&gt; in &lt;code&gt;exp&lt;/code&gt;, which is &lt;code&gt;10001001&lt;/code&gt; in binary.&lt;/p&gt;
+&lt;h3 id=&#34;three-cases-for-exp&#34;&gt;Three Cases for &lt;code&gt;exp&lt;/code&gt;&lt;/h3&gt;
+&lt;p&gt;Depending on the bit pattern in &lt;code&gt;exp&lt;/code&gt;, floating-point values are decoded in three ways:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Normalized&lt;/strong&gt; (&lt;code&gt;exp&lt;/code&gt; is neither all 0s nor all 1s): &lt;code&gt;E = exp - Bias&lt;/code&gt;, &lt;code&gt;M = 1 + frac&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Denormalized&lt;/strong&gt; (&lt;code&gt;exp&lt;/code&gt; is all 0s): &lt;code&gt;E = 1 - Bias&lt;/code&gt;, &lt;code&gt;M = frac&lt;/code&gt;. This lets us represent &lt;code&gt;0&lt;/code&gt; and tiny numbers very close to &lt;code&gt;0&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Special values&lt;/strong&gt; (&lt;code&gt;exp&lt;/code&gt; is all 1s): if &lt;code&gt;frac&lt;/code&gt; is all 0s, it represents infinity; if &lt;code&gt;frac&lt;/code&gt; is non-zero, it represents &lt;code&gt;NaN&lt;/code&gt; (Not a Number).&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h4 id=&#34;infinity&#34;&gt;Infinity&lt;/h4&gt;
+&lt;p&gt;When &lt;code&gt;exp&lt;/code&gt; is all 1s and &lt;code&gt;frac&lt;/code&gt; is all 0s, the value is infinity (&lt;code&gt;+∞&lt;/code&gt; when &lt;code&gt;s = 0&lt;/code&gt;, &lt;code&gt;-∞&lt;/code&gt; when &lt;code&gt;s = 1&lt;/code&gt;).&lt;/p&gt;
+&lt;p&gt;This handles results that cannot be represented as normal real numbers, like &lt;code&gt;1 / 0&lt;/code&gt;.&lt;/p&gt;
+&lt;h4 id=&#34;not-a-number-nan&#34;&gt;Not a Number (&lt;code&gt;NaN&lt;/code&gt;)&lt;/h4&gt;
+&lt;p&gt;When &lt;code&gt;exp&lt;/code&gt; is all 1s and &lt;code&gt;frac&lt;/code&gt; is not all 0s, the value is &lt;code&gt;NaN&lt;/code&gt;, used for undefined results like &lt;code&gt;sqrt(-1)&lt;/code&gt; or &lt;code&gt;∞ - ∞&lt;/code&gt;.&lt;/p&gt;
+&lt;h3 id=&#34;why-do-denormalized-numbers-exist&#34;&gt;Why Do Denormalized Numbers Exist?&lt;/h3&gt;
+&lt;p&gt;Normalized numbers cannot represent &lt;code&gt;0&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;In (-1)&lt;sup&gt;s&lt;/sup&gt; * M * 2&lt;sup&gt;E&lt;/sup&gt;, normalized &lt;code&gt;M&lt;/code&gt; is always &lt;code&gt;1 ≤ M &amp;lt; 2&lt;/code&gt;, so &lt;code&gt;M&lt;/code&gt; can never be &lt;code&gt;0&lt;/code&gt;. That is why IEEE 754 defines denormalized numbers with &lt;code&gt;M = frac&lt;/code&gt; (&lt;code&gt;0 ≤ M &amp;lt; 1&lt;/code&gt;), allowing &lt;code&gt;M = 0&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Also, just as two&amp;rsquo;s complement represents &lt;code&gt;0&lt;/code&gt; with all-zero bits (&lt;code&gt;0000...000&lt;/code&gt;), we want all-zero bits to represent &lt;code&gt;0&lt;/code&gt; in floating point too.&lt;/p&gt;
+&lt;p&gt;That gives us both normalized and denormalized rules.&lt;/p&gt;
+&lt;p&gt;Look at the boundary between them: the smallest positive normalized number has &lt;code&gt;exp = 00000001&lt;/code&gt;, so &lt;code&gt;E = -126&lt;/code&gt; and &lt;code&gt;M = 1.0&lt;/code&gt;, giving 1.0 * 2&lt;sup&gt;-126&lt;/sup&gt;.&lt;/p&gt;
+&lt;p&gt;For denormalized numbers, the largest &lt;code&gt;M&lt;/code&gt; is &lt;code&gt;0.111...111(2)&lt;/code&gt;. If we used &lt;code&gt;E = exp - Bias = -127&lt;/code&gt;, that would give 0.111&amp;hellip;111 * 2&lt;sup&gt;-127&lt;/sup&gt;.&lt;/p&gt;
+&lt;p&gt;Comparing 0.111&amp;hellip;111 * 2&lt;sup&gt;-127&lt;/sup&gt; and 1.0 * 2&lt;sup&gt;-126&lt;/sup&gt;, setting &lt;code&gt;E = 1 - Bias = -126&lt;/code&gt; for denormalized numbers makes the transition from the largest denormalized number to the smallest normalized number completely smooth.&lt;/p&gt;
+&lt;h2 id=&#34;a-great-visual-overview-of-floating-point-numbers&#34;&gt;A Great Visual Overview of Floating-Point Numbers&lt;/h2&gt;
+&lt;p&gt;Floating-point numbers fall into five regions:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Zero&lt;/li&gt;
+&lt;li&gt;Denormalized numbers&lt;/li&gt;
+&lt;li&gt;Normalized numbers&lt;/li&gt;
+&lt;li&gt;Infinity&lt;/li&gt;
+&lt;li&gt;Not a Number (&lt;code&gt;NaN&lt;/code&gt;)&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;img loading=&#34;lazy&#34; src=&#34;https://windypath.com/images/float_number_table.png&#34; alt=&#34;&#34;  /&gt;
+
+Image from &lt;em&gt;Computer Systems: A Programmer&amp;rsquo;s Perspective&lt;/em&gt; (3rd Edition), page 80.&lt;/p&gt;
+&lt;h2 id=&#34;step-by-step-floating-point-examples&#34;&gt;Step-by-Step Floating-Point Examples&lt;/h2&gt;
+&lt;h3 id=&#34;example-1-a-normalized-number&#34;&gt;Example 1: A Normalized Number&lt;/h3&gt;
+&lt;p&gt;Condition: &lt;code&gt;exp&lt;/code&gt; is neither all 0s nor all 1s.
+Formulas:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;M = 1 + frac&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;E = exp - Bias&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Bias = 2&lt;sup&gt;k-1&lt;/sup&gt; - 1 (where &lt;code&gt;k&lt;/code&gt; is the width of &lt;code&gt;exp&lt;/code&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Consider &lt;code&gt;0.875&lt;/code&gt; in an 8-bit floating-point format (1 sign bit &lt;code&gt;s&lt;/code&gt;, 4 exponent bits &lt;code&gt;exp&lt;/code&gt;, 3 fraction bits &lt;code&gt;frac&lt;/code&gt;). Its bit pattern is:&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;00110110&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;Let&amp;rsquo;s plug it into:&lt;/p&gt;
+&lt;p&gt;(-1)&lt;sup&gt;s&lt;/sup&gt; * M * 2&lt;sup&gt;E&lt;/sup&gt;&lt;/p&gt;
+&lt;h4 id=&#34;step-1-sign-bit-s&#34;&gt;Step 1: Sign Bit &lt;code&gt;s&lt;/code&gt;&lt;/h4&gt;
+&lt;p&gt;Read directly from the first bit:&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;s = 0&lt;/code&gt;&lt;/p&gt;
+&lt;h4 id=&#34;step-2-significand-m&#34;&gt;Step 2: Significand &lt;code&gt;M&lt;/code&gt;&lt;/h4&gt;
+&lt;p&gt;Formula:&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;M = 1 + frac&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;Here &lt;code&gt;frac = 110&lt;/code&gt;, which represents binary &lt;code&gt;.110&lt;/code&gt;:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;1&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;1&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;0&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0.5&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0.25&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0.125&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Binary &lt;code&gt;.110&lt;/code&gt; = &lt;code&gt;0.5 + 0.25 = 0.75&lt;/code&gt;.
+&lt;code&gt;M = 1 + frac = 1 + 0.75 = 1.75&lt;/code&gt;.&lt;/p&gt;
+&lt;h4 id=&#34;step-3-exponent-e&#34;&gt;Step 3: Exponent &lt;code&gt;E&lt;/code&gt;&lt;/h4&gt;
+&lt;p&gt;Formula:&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;E = exp - Bias&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;k = 4&lt;/code&gt; (4 exponent bits)&lt;/p&gt;
+&lt;p&gt;Bias = 2&lt;sup&gt;k-1&lt;/sup&gt; - 1 = 2&lt;sup&gt;4-1&lt;/sup&gt; - 1 = 8 - 1 = 7&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;exp = 0110 = 6&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;E = exp - Bias = 6 - 7 = -1&lt;/code&gt;&lt;/p&gt;
+&lt;h4 id=&#34;final-calculation&#34;&gt;Final Calculation&lt;/h4&gt;
+&lt;p&gt;We now have:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;s = 0&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;M = 1.75&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;E = -1&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;So &lt;code&gt;V = (-1)^0 * 1.75 * 2^(-1) = 1.75 * 0.5 = 0.875&lt;/code&gt;.&lt;/p&gt;
+&lt;h2 id=&#34;example-2-a-denormalized-number&#34;&gt;Example 2: A Denormalized Number&lt;/h2&gt;
+&lt;p&gt;Condition: &lt;code&gt;exp&lt;/code&gt; is all 0s.
+Formulas:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;M = frac&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;E = 1 - Bias&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Bias = 2&lt;sup&gt;k-1&lt;/sup&gt; - 1&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Consider &lt;code&gt;0.005859375&lt;/code&gt; in the same 8-bit format (1 sign bit, 4 exponent bits, 3 fraction bits). Its bit pattern is:&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;00000011&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;Let&amp;rsquo;s plug it into:&lt;/p&gt;
+&lt;p&gt;(-1)&lt;sup&gt;s&lt;/sup&gt; * M * 2&lt;sup&gt;E&lt;/sup&gt;&lt;/p&gt;
+&lt;h3 id=&#34;step-1-sign-bit-s-1&#34;&gt;Step 1: Sign Bit &lt;code&gt;s&lt;/code&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;code&gt;s = 0&lt;/code&gt;&lt;/p&gt;
+&lt;h3 id=&#34;step-2-significand-m-1&#34;&gt;Step 2: Significand &lt;code&gt;M&lt;/code&gt;&lt;/h3&gt;
+&lt;p&gt;For denormalized numbers, &lt;code&gt;M = frac&lt;/code&gt;.
+Here &lt;code&gt;frac = 011&lt;/code&gt;, which is binary &lt;code&gt;.011&lt;/code&gt;:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;0&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;1&lt;/th&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;1&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0.5&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0.25&lt;/td&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;0.125&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Binary &lt;code&gt;.011&lt;/code&gt; = &lt;code&gt;0.25 + 0.125 = 0.375&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;M = frac = 0.375&lt;/code&gt;.&lt;/p&gt;
+&lt;h3 id=&#34;step-3-exponent-e-1&#34;&gt;Step 3: Exponent &lt;code&gt;E&lt;/code&gt;&lt;/h3&gt;
+&lt;p&gt;For denormalized numbers, &lt;code&gt;exp&lt;/code&gt; is &lt;code&gt;0&lt;/code&gt; and:&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;E = 1 - Bias&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;k = 4&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;Bias = 2&lt;sup&gt;k-1&lt;/sup&gt; - 1 = 2&lt;sup&gt;4-1&lt;/sup&gt; - 1 = 7&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;E = 1 - 7 = -6&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;Final calculation:&lt;/p&gt;
+&lt;p&gt;We have:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;s = 0&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;M = 0.375&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;E = -6&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;So &lt;code&gt;V = (-1)^0 * 0.375 * 2^(-6) = 0.375 * 0.015625 = 0.005859375&lt;/code&gt;.&lt;/p&gt;
+&lt;h2 id=&#34;floating-point-rounding&#34;&gt;Floating-Point Rounding&lt;/h2&gt;
+&lt;p&gt;Because floating-point numbers have limited precision, operations must round results to the closest representable value.
+IEEE 754 defaults to &lt;strong&gt;round-to-even&lt;/strong&gt; (round half to even), not the usual &amp;ldquo;round half up&amp;rdquo; from school.
+Regular cases:
+&lt;code&gt;1.4 -&amp;gt; 1&lt;/code&gt;
+&lt;code&gt;1.6 -&amp;gt; 2&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;Exact midpoint cases (round to the nearest even digit):
+&lt;code&gt;1.5 -&amp;gt; 2&lt;/code&gt;
+&lt;code&gt;-1.5 -&amp;gt; -2&lt;/code&gt;
+Between &lt;code&gt;1&lt;/code&gt; and &lt;code&gt;2&lt;/code&gt;, &lt;code&gt;2&lt;/code&gt; is even, so &lt;code&gt;1.5&lt;/code&gt; rounds to &lt;code&gt;2&lt;/code&gt;. Between &lt;code&gt;-1&lt;/code&gt; and &lt;code&gt;-2&lt;/code&gt;, &lt;code&gt;-2&lt;/code&gt; is even, so &lt;code&gt;-1.5&lt;/code&gt; rounds to &lt;code&gt;-2&lt;/code&gt;.
+Here is how binary round-to-even works in the book:&lt;/p&gt;
+&lt;p&gt;&lt;img loading=&#34;lazy&#34; src=&#34;https://windypath.com/images/round_to_even.png&#34; alt=&#34;&#34;  /&gt;
+
+Image from &lt;em&gt;Computer Systems: A Programmer&amp;rsquo;s Perspective&lt;/em&gt; (3rd Edition), page 84.&lt;/p&gt;
+&lt;p&gt;Why do this? Always rounding up (or always rounding down) creates statistical bias over many calculations. Rounding ties to even rounds up 50% of the time and down 50% of the time, avoiding that bias.&lt;/p&gt;
+&lt;h2 id=&#34;overflow&#34;&gt;Overflow&lt;/h2&gt;
+&lt;p&gt;Two&amp;rsquo;s complement integers, unsigned integers, and floating-point numbers can all overflow. In C, integer overflow gives no warning at all, so you have to avoid it through careful coding habits.&lt;/p&gt;
+&lt;p&gt;Extra bits from overflow are simply dropped, which causes bugs when addition or multiplication exceeds &lt;code&gt;TMax&lt;/code&gt; or &lt;code&gt;UMax&lt;/code&gt;.&lt;/p&gt;
+&lt;h2 id=&#34;division&#34;&gt;Division&lt;/h2&gt;
+&lt;p&gt;Division is expensive and slow—even on modern CPUs, it still takes many clock cycles.
+Because integers are stored in binary, dividing by a power of 2 can be done using bit shifts instead.&lt;/p&gt;
+&lt;p&gt;When dividing negative two&amp;rsquo;s complement numbers by a power of 2, you need to add a bias first so the result rounds toward zero properly.&lt;/p&gt;</content:encoded>
+    </item>
+  </channel>
+</rss>

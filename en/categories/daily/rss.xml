@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Daily on WindyPath - Study And Practice, Years Of It</title>
+    <link>https://windypath.com/en/categories/daily/</link>
+    <description>Recent content in Daily on WindyPath - Study And Practice, Years Of It</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <copyright>© Windypath 风萧古道 For Chinese Software.</copyright>
+    <lastBuildDate>Sat, 29 Aug 2015 13:32:03 &#43;0800</lastBuildDate>
+    <atom:link href="https://windypath.com/en/categories/daily/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>[Daily] Why I Built an Independent Blog</title>
+      <link>https://windypath.com/en/posts/why_i_build_blog/</link>
+      <guid>https://windypath.com/en/posts/why_i_build_blog/</guid>
+      <pubDate>Sat, 29 Aug 2015 13:32:03 &#43;0800</pubDate>
+      <description>Why I Built an Independent Blog I remember reading a post by an independent blogger about how to set up a self-hosted blog and what to do afterward. One tip was to publish a first post titled “Why Did I Build an Indepen…</description>
+      <content:encoded>&lt;p&gt;&lt;img loading=&#34;lazy&#34; src=&#34;https://windypath.com/images/why_i_build_blog_img.jpg&#34; alt=&#34;&#34;  /&gt;
+&lt;/p&gt;
+&lt;h2 id=&#34;why-i-built-an-independent-blog&#34;&gt;Why I Built an Independent Blog&lt;/h2&gt;
+&lt;p&gt;I remember reading a post by an independent blogger about how to set up a self-hosted blog and what to do afterward. One tip was to publish a first post titled &amp;ldquo;Why Did I Build an Independent Blog?&amp;rdquo; I felt a question title sounded a bit awkward when you are just answering yourself, so I titled mine &amp;ldquo;Why I Built an Independent Blog.&amp;rdquo;&lt;/p&gt;
+&lt;p&gt;When I was complaining to a close friend about wrestling with code because my WordPress theme clashed with a plugin, he asked me: &amp;ldquo;If you just want a blog, why not use Sina Blog?&amp;rdquo; I paused for a moment. He had a point. Sina Blog has free templates, lots of well-known writers, plenty of features, and links directly to Weibo. Post a few decent articles and search engines pick them up fast. Whenever you publish something, your Weibo friends see it right away—no need to worry about SEO at all.&lt;/p&gt;
+&lt;p&gt;Still, I had wanted to build my own website for a long time. When I was 14, I secretly borrowed books and used Dreamweaver 8 to build an &amp;ldquo;official website&amp;rdquo; for a &lt;em&gt;Warcraft III&lt;/em&gt; clan. I basically treated it like a Word document, knew nothing about color schemes, and ended up with a few awkward static pages. Worse, I didn&amp;rsquo;t know how to write dynamic code or anything about databases. Later I learned you could put a Microsoft Access database in the site folder and hunted desperately for free web hosting—only to find most free hosts back then were just bait to collect personal info. I wasn&amp;rsquo;t a prodigy, and I didn&amp;rsquo;t have enough time to learn it properly. To both my parents and myself, it just looked like playing around with nothing to do with school. ASP was way over a 14-year-old&amp;rsquo;s head.&lt;/p&gt;
+&lt;p&gt;Now I am 18. I still don&amp;rsquo;t know ASP, but I know how to put a website together using existing software—even if that wasn&amp;rsquo;t my original dream. I understand how many developers have built themes and plugins for open-source WordPress, turning it into a great blogging and CMS platform. My next goals are to write my own theme, build a few plugins, and eventually write my own blog engine from scratch.&lt;/p&gt;
+&lt;h2 id=&#34;what-will-i-post-here&#34;&gt;What Will I Post Here?&lt;/h2&gt;
+&lt;p&gt;Right now, I plan to split posts into three categories: Daily Life, Reposts, and Book Reviews. I have a lot of random thoughts about daily life and need a place to write them down. Since my own writing still feels immature, I will also share good articles by other authors to enrich the blog. Book Reviews will hold my thoughts on what I read—I don&amp;rsquo;t naturally love reading, yet I know how important it is. Without reading good books, your thinking stops growing, and falling behind mentally is scary.&lt;/p&gt;
+&lt;p&gt;My writing is still rough and immature right now. If you spot anything poor or wrong, please call it out directly—no need to hold back. People only improve by making mistakes. As an 18-year-old who just became an adult and still feels like a kid, I cannot pretend to be mature; I just have to let time shape me.&lt;/p&gt;
+&lt;p&gt;Once my writing gets better, I will add a dedicated category for my original articles.&lt;/p&gt;
+&lt;p&gt;I also plan to try making videos—maybe in a few months you will see some of my videos here too.&lt;/p&gt;
+&lt;p&gt;Finally, I will borrow a line from Luo Yonghao to sum up how I feel right now:&lt;/p&gt;
+&lt;p&gt;I am not doing this to win or lose—I just take it seriously.&lt;/p&gt;</content:encoded>
+    </item>
+  </channel>
+</rss>

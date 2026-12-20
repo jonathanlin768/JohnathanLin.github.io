@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Game Server Dev on WindyPath - Study And Practice, Years Of It</title>
+    <link>https://windypath.com/en/categories/game-server-dev/</link>
+    <description>Recent content in Game Server Dev on WindyPath - Study And Practice, Years Of It</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <copyright>© Windypath 风萧古道 For Chinese Software.</copyright>
+    <lastBuildDate>Wed, 03 Jun 2026 20:11:29 &#43;0800</lastBuildDate>
+    <atom:link href="https://windypath.com/en/categories/game-server-dev/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Game Server Dev Notes (5): Handling Complex Requirements</title>
+      <link>https://windypath.com/en/posts/game_server_experience_5/</link>
+      <guid>https://windypath.com/en/posts/game_server_experience_5/</guid>
+      <pubDate>Wed, 03 Jun 2026 20:11:29 &#43;0800</pubDate>
+      <description>What Is a Complex Requirement? In this post, a “complex requirement” means: It touches many different modules. Each module has multiple layers of abstraction and overrides. The state transitions are complicated, there a…</description>
+      <content:encoded>&lt;h1 id=&#34;what-is-a-complex-requirement&#34;&gt;What Is a Complex Requirement?&lt;/h1&gt;
+&lt;p&gt;In this post, a &amp;ldquo;complex requirement&amp;rdquo; means:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;It touches many different modules.&lt;/li&gt;
+&lt;li&gt;Each module has multiple layers of abstraction and overrides.&lt;/li&gt;
+&lt;li&gt;The state transitions are complicated, there are tons of edge cases, and the game designer cannot give one unified rule to handle all of them.&lt;/li&gt;
+&lt;li&gt;You have to build on top of existing code instead of reinventing the wheel. You must satisfy the new requirement without breaking existing features.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Or, to put it more simply: when you look at the code and realize your brain cannot hold all the possible cases in working memory at once, you are looking at a complex requirement.&lt;/p&gt;
+&lt;h1 id=&#34;why-do-we-often-fail-to-spot-complex-requirements-early&#34;&gt;Why Do We Often Fail to Spot Complex Requirements Early?&lt;/h1&gt;
+&lt;ul&gt;
+&lt;li&gt;Because the requirement itself is complex. Game designers are human, and even AI has context limits. Nobody can analyze the whole thing in one go.&lt;/li&gt;
+&lt;li&gt;As a result, what the designer says or writes at first may only be a few short lines. Without playing the feature in-game or reading the code, they genuinely cannot think through every detail. They also keep brainstorming every day, so new ideas pop up over time.&lt;/li&gt;
+&lt;li&gt;What programmers receive at the start is often just the tip of the iceberg.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Only as the details fill in—and extra features get added around the core gameplay—do you finally see how big the requirement really is.&lt;/p&gt;
+&lt;p&gt;In other words, the moment a requirement grows too big for your brain to track all expected cases, an alarm should go off in your head: a complex requirement has arrived.&lt;/p&gt;
+&lt;h1 id=&#34;why-are-complex-requirements-hard-to-build&#34;&gt;Why Are Complex Requirements Hard to Build?&lt;/h1&gt;
+&lt;ol&gt;
+&lt;li&gt;They cross multiple modules. One person cannot know the business logic of every module at the same time. Old logic in a module may not fit the new feature, so you have to judge carefully whether to reuse it or build something new.&lt;/li&gt;
+&lt;li&gt;The designer may only have a rough direction in mind, while the edge cases along that path are messy. Programmers have to list those edge cases and make trade-offs.&lt;/li&gt;
+&lt;li&gt;The designer might ask for a very specific approach, while a large codebase may already have a different way of doing things. Blindly following the designer&amp;rsquo;s idea can cause side effects. You need to read the existing code patiently and understand how it was structured.&lt;/li&gt;
+&lt;li&gt;Just making the feature work is not the finish line. The right standard is delivering the feature with a reusable mechanism. If you rush to hack something together just to get it working, the code becomes rigid and disconnected from the framework, making edge cases painful to handle.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h1 id=&#34;how-to-handle-complex-requirements&#34;&gt;How to Handle Complex Requirements&lt;/h1&gt;
+&lt;ol&gt;
+&lt;li&gt;When the requirement is not fully defined yet, it is fine to write temporary demo code so the designer can play it in-game and find the right direction. Just be clear in your own head that it is temporary, and push for time later to clean it up.&lt;/li&gt;
+&lt;li&gt;Once the requirement becomes clearer, step back and look at the big picture. Map out the modules involved, the main flow of the feature, and how they match the design patterns in the codebase. Do not patch symptoms one by one or split it into tiny pieces that each get coded in isolation until nobody can manage them together.&lt;/li&gt;
+&lt;li&gt;When you can break down the requirement and modules from a higher level, you can focus on just the parts of each module you actually use. You do not need to understand every line of other modules, but you must know the parts your feature touches.&lt;/li&gt;
+&lt;li&gt;If you cannot break down the requirement on your own, find the owners of the modules involved and ask how similar features are built. Remember to explain the full flow of your requirement instead of just asking about one API. Give them enough context so their judgment can actually help you build it right.&lt;/li&gt;
+&lt;li&gt;If a piece of code feels awkward no matter how you write it, and you keep piling on edge-case checks, that is a sign that part of the logic needs to be reorganized.&lt;/li&gt;
+&lt;li&gt;If the requirement is truly complex, you have taken wrong turns, and you are completely worn out, speak up to your lead and ask for more time. Mental burnout causes real harm. Protect your health.&lt;/li&gt;
+&lt;li&gt;Add good logs everywhere. We cannot understand every existing module in full, but logs let us see the exact order of execution at runtime.&lt;/li&gt;
+&lt;li&gt;Always test your own work. No exceptions. Even if you have to use GM commands to set up a test scenario yourself, do it. On complex features, logs and hands-on testing in the game are the only way to be sure your logic is right.&lt;/li&gt;
+&lt;li&gt;When the designer is also unsure, do not rush to ask about every minor edge case if it won&amp;rsquo;t cause serious harm. Write those cases down first. Once the feature is mostly playable in-game, walk the designer through it so they can play and decide how those edge cases should work.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h1 id=&#34;how-to-use-ai-for-help&#34;&gt;How to Use AI for Help&lt;/h1&gt;
+&lt;ol&gt;
+&lt;li&gt;Let AI analyze your requirement. Make sure you give it the objective requirement, not your own pre-baked solution. For a long time, AI could not grasp full requirements and wrote code that wouldn&amp;rsquo;t even compile. Now, models like Opus 4.6 can analyze requirements calmly and objectively. AI can read through the whole codebase, search for relevant code, dig up useful helpers hidden in corners of the repo, and analyze existing design patterns. Most of the time, it does this better than humans.&lt;/li&gt;
+&lt;li&gt;Brainstorm with AI. What AI does not know is what you actually want to achieve. Even if you hand it the design doc, misunderstandings still happen. It also sometimes picks a solution that just &amp;ldquo;looks right&amp;rdquo; on the surface. Go through multiple rounds of brainstorming with it and spell out your exact needs and expectations.&lt;/li&gt;
+&lt;li&gt;Let AI summarize unfamiliar modules for you. Heavy design patterns can spread logic across many files and layers of inheritance, making the code hard to follow as a whole. Asking AI to map out the code you care about and explain how existing features work will speed up your understanding a lot.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h1 id=&#34;the-right-mindset-for-complex-requirements&#34;&gt;The Right Mindset for Complex Requirements&lt;/h1&gt;
+&lt;ol&gt;
+&lt;li&gt;If a requirement is too complex to think through all cases and edge cases in one shot, it definitely involves multiple modules working together. In that situation, your biggest enemy is perfectionism—the urge to get everything right on the first try.&lt;/li&gt;
+&lt;li&gt;Do not fear rework, and do not feel like deleted code was wasted time. Those wrong turns are what helped you find the right path. The only rule that really matters is that the final solution you submit is the best one you can produce.&lt;/li&gt;
+&lt;li&gt;Missing edge cases is completely normal. Do not beat yourself up over it. Treat it as an everyday fact of life—just like your cat scratching the sofa again or knocking over its food bowl. You cannot prevent it completely.&lt;/li&gt;
+&lt;li&gt;Do not panic if there are a lot of bugs. Of course, that assumes you understand the main flow, added fallback checks, avoided memory leaks as best you can, and made sure any crash stays contained to your own feature. Having many bugs does not automatically mean you are a bad engineer. Often, the feature is just genuinely complex, touches many modules, and has too many edge cases to catch up front.&lt;/li&gt;
+&lt;li&gt;Accept the fact that a human brain cannot hold every case at once. When you need to think through a requirement, open the codebase and think while looking at the actual code. Do not try to design the implementation purely in your head without looking at the code.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h1 id=&#34;prepare-ahead-of-time&#34;&gt;Prepare Ahead of Time&lt;/h1&gt;
+&lt;ol&gt;
+&lt;li&gt;Every production framework has its own built-in safety nets and fallback mechanisms. Even when a feature is urgent, take a moment to check whether you can use those mechanisms.&lt;/li&gt;
+&lt;li&gt;Every framework has a few heavily used core modules. Spend time reading their code. One key tip: stop judging the code (&amp;ldquo;this looks decent&amp;rdquo; or &amp;ldquo;I don&amp;rsquo;t get this, I&amp;rsquo;m tired&amp;rdquo;) and switch to asking: &amp;ldquo;What problem was this written to solve?&amp;rdquo; and &amp;ldquo;Can I reuse this logic?&amp;rdquo; You know you have learned a module when you see it again later and can recall its rough details.&lt;/li&gt;
+&lt;li&gt;Right after a requirement kickoff meeting, there is usually a short window where you know what the designer wants and roughly which modules are involved, before implementation details are locked in. That is the best time to study the existing modules. Do not miss that window.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h1 id=&#34;your-work-is-not-your-worth&#34;&gt;Your Work Is Not Your Worth&lt;/h1&gt;
+&lt;p&gt;The most discouraging part of a complex requirement is watching your old code get deleted again and again as the details become clear, as if it should never have been written. At the same time, as the edge cases come into focus, you realize your earlier assumptions were wrong.&lt;/p&gt;
+&lt;p&gt;Nobody likes being wrong. But complex requirements have a way of forcing everyone to make mistakes. Even if you know the business logic of every module, it is still hard to get a feature right in one or two tries. More often, the designer plays it and comes back saying, &amp;ldquo;Wait, I think we meant different things by &amp;lsquo;refresh&amp;rsquo; / &amp;rsquo;each time&amp;rsquo; / &amp;lsquo;halved&amp;rsquo; / &amp;lsquo;random.&amp;rsquo;&amp;rdquo;&lt;/p&gt;
+&lt;p&gt;If you have mostly worked on simple CRUD, gacha draws, reward drops, or self-contained skills without messy edge cases, it is hard to imagine that heavy feeling in your chest: every time you think deeper, more edge cases appear, the deadline keeps getting closer, and your code is still full of temporary hacks. It can feel hopeless.&lt;/p&gt;
+&lt;p&gt;Still, that feeling is not solely on you as a programmer. Slowly accept that heavy feeling, and accept that some requirements are too complex to solve purely in your head. Open the code and analyze it with AI. Raise risks early before the deadline, and be honest about what is blocking you and what help you need. At the end of the day, work is just work.&lt;/p&gt;
+&lt;p&gt;Your work does not equal your worth. — &lt;em&gt;Feeling Good: The New Mood Therapy&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;Lately, when I sit at my desk looking at code on my monitor, I feel like there is an invisible wall—or a clear shield—between my eyes and the screen. I have started reading the core framework modules in our project more calmly, asking myself what problems they were built to solve.&lt;/p&gt;
+&lt;h1 id=&#34;admitting-how-small-and-ignorant-we-are&#34;&gt;Admitting How Small and Ignorant We Are&lt;/h1&gt;
+&lt;p&gt;I used to think engineers at big tech companies knew everything. What actually impressed me most was how they think. I always want to jump to a conclusion too early and start coding. But to senior engineers and AI models alike, requirements must be checked over and over, existing code must be read carefully, edge cases can never be fully predicted but should still be thought through early, and existing code should be reused. Many of their decisions come directly from reading the code in front of them. They might not memorize every function name or hold every business edge case in their head at once, yet through solid design they manage hot data in memory cleanly, avoid memory leaks, and allocate, use, and free resources properly.&lt;/p&gt;
+&lt;p&gt;We were never going to understand every single module in the codebase—even large AI models have context limits. Still, by working well with other modules and keeping our own module clean, we can keep our features solid and handle edge cases using existing patterns (or at the very least, not crash).&lt;/p&gt;
+&lt;p&gt;Being small and not knowing everything is just the normal human state. There is no shame in not knowing. The real shame is knowing you don&amp;rsquo;t know and giving up on learning, or refusing to use the right approach to move development forward.&lt;/p&gt;
+</content:encoded>
+    </item>
+    <item>
+      <title>Game Server Dev Notes (4): Habits, Tips, and Mindset to Avoid Writing Bugs</title>
+      <link>https://windypath.com/en/posts/game_server_experience_4/</link>
+      <guid>https://windypath.com/en/posts/game_server_experience_4/</guid>
+      <pubDate>Sun, 10 Aug 2025 11:28:29 &#43;0800</pubDate>
+      <description>This post is not meant to teach you how to write bug-free code. Bug-free code is impossible. That said, we can definitely avoid a lot of simple, low-level bugs during development. I have spent a long time maintaining li…</description>
+      <content:encoded>&lt;p&gt;This post is not meant to teach you how to write bug-free code. &lt;strong&gt;Bug-free code is impossible.&lt;/strong&gt; That said, we can definitely avoid a lot of simple, low-level bugs during development. I have spent a long time maintaining live game servers after launch, and I noticed something: most &amp;ldquo;serious&amp;rdquo; production issues come from just a few lines of code—usually fewer than 10 lines. In other words, the code that breaks is rarely the most complex part of the system. That means we can prevent many of these issues ahead of time.&lt;/p&gt;
+&lt;p&gt;In my experience, avoiding bugs comes down to good development habits and a calm, patient mindset. Add a few practical tips from experience on top of that, and you can prevent a huge number of bugs, big and small. Out of all of these, habits matter most. Good habits do not cost much extra time, yet they help you catch problems early.&lt;/p&gt;
+&lt;h1 id=&#34;habits-and-tips&#34;&gt;Habits and Tips&lt;/h1&gt;
+&lt;h2 id=&#34;test-your-own-code&#34;&gt;Test Your Own Code&lt;/h2&gt;
+&lt;p&gt;Self-testing means running your code locally or in a dev environment after you finish writing it, and testing it using white-box or black-box methods.&lt;/p&gt;
+&lt;p&gt;When developing locally, always have a dev environment where you can test your unmerged code. With that setup, you can run your new feature right away. If you can attach a debugger and step through every line, even better.&lt;/p&gt;
+&lt;p&gt;Self-testing makes you the very first tester of your own code. It lets you verify that your idea was actually built the way you intended. Running your code yourself quickly catches common mistakes like:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Checking whether your &lt;code&gt;if&lt;/code&gt; conditions actually evaluate as expected&lt;/li&gt;
+&lt;li&gt;Checking whether player state updates properly&lt;/li&gt;
+&lt;li&gt;Logging out and logging back in to verify player data saves to the database properly&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;If your environment doesn&amp;rsquo;t let you set breakpoints, or the scenario is complex (like multithreading or delayed callbacks), add extra &lt;code&gt;debug&lt;/code&gt;-level logs locally to trace how data moves through the code.&lt;/p&gt;
+&lt;h3 id=&#34;qa&#34;&gt;Q&amp;amp;A&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Can&amp;rsquo;t I just wait for the client developer to finish and test it together during integration?&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;You can, but by integration time your focus will already be on other tasks. You will forget some of the details and assumptions you had when writing the code—and those are often where bugs hide. Also, client developers usually only test the parts they care about or worry might break, which may not match what you need to verify.&lt;/p&gt;
+&lt;ol start=&#34;2&#34;&gt;
+&lt;li&gt;If I wrote everything right, isn&amp;rsquo;t self-testing a waste of time?&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;No. Humans always make mistakes. Even when the main logic is right, you might forget things that don&amp;rsquo;t affect gameplay directly—like item source/sink logs needed by ops and designers. You might forget &lt;code&gt;warning&lt;/code&gt; or &lt;code&gt;error&lt;/code&gt; logs, notice awkward variable names, or realize on a second look that the code is bloated. All of those are worth fixing. If you skip self-testing now, you probably won&amp;rsquo;t have time for it later.&lt;/p&gt;
+&lt;ol start=&#34;3&#34;&gt;
+&lt;li&gt;There is no ready client build while I&amp;rsquo;m writing server logic, so self-testing is annoying.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Yes, it is annoying, but not impossible. Here are a few ways around it.&lt;/p&gt;
+&lt;h3 id=&#34;self-testing-tips&#34;&gt;Self-Testing Tips&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;For simple client-server APIs, find a way to send raw protocol IDs and payloads manually from a test client, then set breakpoints on the server to inspect them.&lt;/li&gt;
+&lt;li&gt;For new features that change player data frequently, print debug logs whenever data updates are pushed, and check the logs to confirm the values are right.&lt;/li&gt;
+&lt;li&gt;For complex scenarios, write a few quick, disposable GM commands for yourself to set up the scenario first, then test your feature.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;In short, if you truly want to test your feature and the environment allows it, there is always a way.&lt;/p&gt;
+&lt;h2 id=&#34;variable-and-function-naming-tips&#34;&gt;Variable and Function Naming Tips&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Use &lt;code&gt;Count&lt;/code&gt;, not &lt;code&gt;Times&lt;/code&gt;, for how many times something happens. &lt;code&gt;Times&lt;/code&gt; is too easy to confuse with &lt;code&gt;Time&lt;/code&gt;—you cannot tell at a glance whether it means a count or a timestamp.&lt;/li&gt;
+&lt;li&gt;Use &lt;code&gt;Duration&lt;/code&gt;, not &lt;code&gt;Time&lt;/code&gt;, for a length of time. &amp;ldquo;Time&amp;rdquo; is ambiguous: it can mean a specific moment or a span of time. Use &lt;code&gt;Time&lt;/code&gt;, &lt;code&gt;Timestamp&lt;/code&gt;, &lt;code&gt;TimeMillis&lt;/code&gt;, or &lt;code&gt;TimeSeconds&lt;/code&gt; for a specific point in time, and &lt;code&gt;Duration&lt;/code&gt; for a time span.&lt;/li&gt;
+&lt;li&gt;If your project uses Lombok and you need extra business logic when setting a field on an object, do not name the method &lt;code&gt;setXXX()&lt;/code&gt;. That overrides Lombok&amp;rsquo;s &lt;code&gt;@Setter&lt;/code&gt; method and tricks readers into thinking it is just a plain setter with no side effects.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Instead of &lt;code&gt;setXXX()&lt;/code&gt;, give the method a name that matches the business action. For example, if setting a player&amp;rsquo;s score also updates the leaderboard, &lt;code&gt;setScore()&lt;/code&gt; looks like a simple field assignment. Calling it &lt;code&gt;updateScore()&lt;/code&gt; or &lt;code&gt;updateScoreAndRank()&lt;/code&gt; makes it obvious that it updates the score and may touch the leaderboard too.&lt;/p&gt;
+&lt;h2 id=&#34;break-code-into-clear-sections&#34;&gt;Break Code Into Clear Sections&lt;/h2&gt;
+&lt;p&gt;Always split your code into clear visual sections. Some books and company style guides say a function should never exceed a fixed number of lines. That rule is meant to protect readability. To me, readability is what actually matters. Sometimes you don&amp;rsquo;t have time to refactor a long function right away, but you can at least organize it with blank lines and comments.&lt;/p&gt;
+&lt;p&gt;A clean sectioned function looks like this:&lt;/p&gt;
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;// Comment A: describe what this next small block does
+aaaaa;
+bbbbb;
+if (c) {
+    ddd;
+    .....
+}
+
+// Comment B: describe what this next small block does
+aaaaa;
+bbbbb;
+if (c) {
+    ddd;
+    .....
+}
+
+//...
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Notice the blank line between the two blocks. That blank line matters. It shows that the first block belongs to Comment A, and the next block belongs to Comment B. Anyone reading the code can quickly tell what each section does.&lt;/p&gt;
+&lt;h3 id=&#34;a-tip-for-sectioning-code&#34;&gt;A Tip for Sectioning Code&lt;/h3&gt;
+&lt;p&gt;Once you understand the business logic, start with an empty function and write only the comments first—no code yet:&lt;/p&gt;
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;public void reward() {
+  // Check if feature is unlocked
+  // Check if event is active
+  // Validate client parameters
+  // Check player claim status
+  // Deduct cost from player
+  // Update state
+  // Grant rewards
+  // Push reward popup
+  // Return success to client
+}
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Once you lay out the steps clearly in comments, the code sections fall into place naturally.&lt;/p&gt;
+&lt;h2 id=&#34;code-comments&#34;&gt;Code Comments&lt;/h2&gt;
+&lt;p&gt;Good comments are not about writing as much as possible—they are about matching how your team thinks. Every team has its own vocabulary (even if it isn&amp;rsquo;t written down formally). Use your team&amp;rsquo;s common terms in your comments.&lt;/p&gt;
+&lt;p&gt;Comments are not mandatory. Their job is to help teammates and your future self understand the code faster. If your team can read the code directly and understand it without effort, you don&amp;rsquo;t need comments.&lt;/p&gt;
+&lt;h3 id=&#34;where-to-put-comments&#34;&gt;Where to Put Comments&lt;/h3&gt;
+&lt;p&gt;When comments are helpful, place them here:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;At the top of a function, using &lt;code&gt;/** */&lt;/code&gt; doc comments with &lt;code&gt;@param&lt;/code&gt; and &lt;code&gt;@return&lt;/code&gt; when needed.&lt;/li&gt;
+&lt;li&gt;At the top of a code block, on its own line, to explain what the block does (like in the section above).&lt;/li&gt;
+&lt;li&gt;Right after declaring a special or complex variable, as a short single-line comment.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;when-you-dont-need-comments&#34;&gt;When You Don&amp;rsquo;t Need Comments&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;The logic is simple and obvious.&lt;/li&gt;
+&lt;li&gt;The pattern is already common across the codebase (like checking player level or server open days).&lt;/li&gt;
+&lt;li&gt;Variable and function names are already clear enough to explain the logic.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;when-you-do-need-comments&#34;&gt;When You Do Need Comments&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Names are long or use unfamiliar terms that need extra context.&lt;/li&gt;
+&lt;li&gt;The business logic is unusual and hard to follow. A good test: if you read this code three months from now with zero comments, could you still figure out why it works this way? If not, add a comment.&lt;/li&gt;
+&lt;li&gt;Special one-off workarounds, such as data-repair logic added during a patch rather than normal gameplay logic. Always note the date, what went wrong, and the ticket ID if there is one.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;more-comments-are-not-always-better&#34;&gt;More Comments Are Not Always Better&lt;/h3&gt;
+&lt;p&gt;Too many comments create their own problems. When requirements change under a tight deadline, developers update the code first and forget to update the comments. Later, those outdated comments will confuse the next person maintaining the code.&lt;/p&gt;
+&lt;h3 id=&#34;things-to-keep-in-mind&#34;&gt;Things to Keep in Mind&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Whenever you change code logic, update the comments at the same time. If you are in a rush, at least catch it during code review.&lt;/li&gt;
+&lt;li&gt;If your team uses version control (Git, SVN, etc.), do not comment out code just because &amp;ldquo;we might need it later.&amp;rdquo; Delete it and mention what you removed in the commit message. If you ever need it back, you can search commit history. In practice, commented-out code is almost never uncommented, and nobody dares delete it later.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;be-careful-when-editing-existing-classes&#34;&gt;Be Careful When Editing Existing Classes&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;If you add a new field to a class that overrides &lt;code&gt;clone()&lt;/code&gt;, check whether &lt;code&gt;clone()&lt;/code&gt; needs to copy the new field too.&lt;/li&gt;
+&lt;li&gt;If the class overrides &lt;code&gt;equals()&lt;/code&gt; and &lt;code&gt;hashCode()&lt;/code&gt;, check whether the new field belongs in both methods.&lt;/li&gt;
+&lt;li&gt;If you change a method&amp;rsquo;s logic, check whether this class is a base class, whether subclasses override that method, and whether your change breaks them.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;always-ask-for-self-test-time-when-touching-core-code&#34;&gt;Always Ask for Self-Test Time When Touching Core Code&lt;/h2&gt;
+&lt;p&gt;In object-oriented codebases, similar classes often share a base class for common logic, while subclasses add their own fields and methods or override parts of the parent. If you change a base class, check every subclass that could be affected. Whenever possible, test the affected subclasses yourself and let your lead know the full impact of your change.&lt;/p&gt;
+&lt;h2 id=&#34;use-enums-or-constantsnever-magic-numbers&#34;&gt;Use Enums or Constants—Never Magic Numbers&lt;/h2&gt;
+&lt;p&gt;Other than &lt;code&gt;0&lt;/code&gt;, business logic often uses numbers for types and states, like item types or reward claim states. Always define constants or enums for them and document what each value means.&lt;/p&gt;
+&lt;p&gt;Even with constants or enums, do not use meaningless names like &lt;code&gt;TYPE_1&lt;/code&gt; or &lt;code&gt;TYPE_2&lt;/code&gt;. Use short, clear names like &lt;code&gt;TYPE_PLAYER&lt;/code&gt; and &lt;code&gt;TYPE_ROBOT&lt;/code&gt; so readers immediately know that &lt;code&gt;1&lt;/code&gt; means player and &lt;code&gt;2&lt;/code&gt; means bot.&lt;/p&gt;
+&lt;h2 id=&#34;talk-actively-with-everyone-involved-and-listen-to-their-needs&#34;&gt;Talk Actively With Everyone Involved and Listen to Their Needs&lt;/h2&gt;
+&lt;p&gt;I don&amp;rsquo;t just mean reading the design doc. On every team I have worked on, the final feature never matched the original design doc 100%. Requirements keep changing, while documents sit still. In complex systems like games—especially on less formal teams—following only the doc guarantees you will miss hidden requirements or misunderstand what the designer really wants.&lt;/p&gt;
+&lt;p&gt;After reading the design doc, prepare questions and talk them through with the author. Help them iron out gaps in the logic. The goal is to surface key issues early so development goes smoothly.&lt;/p&gt;
+&lt;p&gt;Beyond designers, talk to client developers too. Design your network protocols while looking at the UX flows or UI mockups. Once the protocol is ready, walk the client developer through it instead of leaving them to guess. Sometimes a client-side feature still needs the server to push certain data under specific conditions—talking early lets you plan for that.&lt;/p&gt;
+&lt;p&gt;Never skip communication just because a requirement looks simple. Every new feature exists to solve a real problem. Think about whether your work actually solves their problem, rather than acting like a passive ticket-taker.&lt;/p&gt;
+&lt;h2 id=&#34;read-your-coworkers-commits-when-you-have-time&#34;&gt;Read Your Coworkers&amp;rsquo; Commits When You Have Time&lt;/h2&gt;
+&lt;p&gt;Code review isn&amp;rsquo;t only for tech leads. Anyone can review code. No matter your coworker&amp;rsquo;s skill level, you can always learn something from reading their commits. If they wrote it well, you learn from it; if something looks off, you can offer feedback. You also stay up to date on what else is shipping in the release. If you are new to a team, reading other people&amp;rsquo;s commits is one of the fastest ways to learn the team&amp;rsquo;s conventions.&lt;/p&gt;
+&lt;h2 id=&#34;check-server-logs-when-you-have-time&#34;&gt;Check Server Logs When You Have Time&lt;/h2&gt;
+&lt;p&gt;Before a feature goes live, it usually gets deployed and tested on an internal server. Watch the server logs during this stage for new errors or rare, unusual entries. QA testers sometimes hit so many issues that the client UI doesn&amp;rsquo;t show the real error, or defensive code masks a bug—while the server logs point straight to what actually failed. Do not fix bugs based only on a tester&amp;rsquo;s description; combine their report with the logs to find the root cause.&lt;/p&gt;
+&lt;p&gt;After a live update, definitely set aside time to check production logs. Internal testing cannot cover every real player&amp;rsquo;s behavior or data state. If production logs show an error you never saw internally, dig into it and fix it early. Waiting for customer support reports often wastes the best window to fix a bug: a player hits the bug, reports it, support logs it, passes it to the team, and the team investigates—by then, a lot of time is lost. Catching clues early in the logs keeps the blast radius much smaller.&lt;/p&gt;
+&lt;h2 id=&#34;be-extra-careful-when-copying-existing-features&#34;&gt;Be Extra Careful When Copying Existing Features&lt;/h2&gt;
+&lt;p&gt;Sometimes you get a task like &amp;ldquo;just make it work like existing feature XXX.&amp;rdquo; When copying existing code as a template, watch every detail closely—make sure parameters are right and variable meanings still match.&lt;/p&gt;
+&lt;p&gt;If possible, ask the developer who wrote feature XXX to review your code. Your understanding of how their code works is almost certainly a little different from theirs.&lt;/p&gt;
+&lt;h1 id=&#34;mindset&#34;&gt;Mindset&lt;/h1&gt;
+&lt;h2 id=&#34;bugs-will-always-happenjust-do-your-best-to-prevent-them&#34;&gt;Bugs Will Always Happen—Just Do Your Best to Prevent Them&lt;/h2&gt;
+&lt;p&gt;Programmers often have a bit of a &amp;ldquo;creator&amp;rdquo; mindset, since we build every piece of logic line by line. Still, nobody writes perfect code that compiles on the first try with zero bugs. Base frameworks have quirks, we have blind spots or misunderstand requirements, designers change direction mid-way, or production throws unexpected edge cases at us.&lt;/p&gt;
+&lt;p&gt;Keep a healthy mindset: no matter how careful you are, mistakes will still happen. Face them honestly, learn from them, and keep getting better.&lt;/p&gt;
+&lt;p&gt;Also, not every bug is a disaster. Many times, players don&amp;rsquo;t even notice minor bugs, don&amp;rsquo;t care, or simply work around them. Some bugs aren&amp;rsquo;t even important to management and stay low priority. Once you see how things actually play out, you can adjust your own expectations.&lt;/p&gt;
+&lt;h2 id=&#34;having-bugs-isnt-scaryhiding-from-them-is&#34;&gt;Having Bugs Isn&amp;rsquo;t Scary—Hiding From Them Is&lt;/h2&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Every problem can be solved.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;In my first few years, when I lacked experience, I used to be terrified every time we pushed an update to production. Looking back, that was leftover &amp;ldquo;student mindset&amp;rdquo;—treating a production bug like getting a homework question wrong. That mindset makes sense in school, but you have to let it go in real-world engineering.&lt;/p&gt;
+&lt;p&gt;A game server is a huge, constantly changing project, and schedules are much tighter than in many traditional industries (though the cost of a bug is usually lower too). Because of that, you sometimes cannot test every single change completely—yes, even if you follow every habit and tip in this post. Production issues are unavoidable.&lt;/p&gt;
+&lt;p&gt;What matters is not running away from bugs. When a bug hits, it is normal to feel lost, confused, or discouraged—you worked hard on that code and it still broke, and if it is a serious reward issue, it might even eat into your personal time.&lt;/p&gt;
+&lt;p&gt;Still, every production issue is a chance to gain real experience. If you did your part—built good habits, used solid techniques, checked requirements early, and guarded against edge cases—and something still broke, that just means you found a new blind spot to learn from. Stay positive and face it head-on.&lt;/p&gt;
+</content:encoded>
+    </item>
+    <item>
+      <title>Game Server Dev Notes (3): Live Server Maintenance</title>
+      <link>https://windypath.com/en/posts/game_server_experience_3/</link>
+      <guid>https://windypath.com/en/posts/game_server_experience_3/</guid>
+      <pubDate>Sun, 13 Jul 2025 14:24:08 &#43;0800</pubDate>
+      <description>Once a game launches, players always find ways to do things we never expected, and all kinds of errors start showing up on live servers. Even if we wrote solid code during development, ran black-box and white-box tests,…</description>
+      <content:encoded>&lt;p&gt;Once a game launches, players always find ways to do things we never expected, and all kinds of errors start showing up on live servers. Even if we wrote solid code during development, ran black-box and white-box tests, and did code reviews, we still cannot avoid every production issue.&lt;/p&gt;
+&lt;p&gt;There is no need to be pessimistic about it, though. In Java, the JVM is very solid, and it also gives us plenty of tools to investigate and fix live problems.&lt;/p&gt;
+&lt;h1 id=&#34;reloading-classes-to-fix-broken-logic&#34;&gt;Reloading Classes to Fix Broken Logic&lt;/h1&gt;
+&lt;p&gt;When business logic breaks on a live server, you can fix the class locally, compile a new &lt;code&gt;.class&lt;/code&gt; file, and upload it to a folder the server can read. Then you call the JVM&amp;rsquo;s &lt;code&gt;redefineClasses()&lt;/code&gt; method to hot-swap the new class into the running JVM, replacing the old one.&lt;/p&gt;
+&lt;p&gt;Once the class is replaced, any future calls to its methods run the fixed logic right away.&lt;/p&gt;
+&lt;h1 id=&#34;running-local-code-on-a-live-server&#34;&gt;Running Local Code on a Live Server&lt;/h1&gt;
+&lt;p&gt;You can use Groovy scripts to run code directly on a live server. Write the Groovy script locally, then execute it through a server endpoint (such as an admin API or a GM command).&lt;/p&gt;
+&lt;p&gt;This is super handy when you want to inspect live server state and print specific values, or fix corrupted player data directly.&lt;/p&gt;
+&lt;p&gt;One warning: Groovy scripts demand real care from whoever runs them. They are practically a live cheat engine—pure black magic. Used well, they let you fix player data fast and spot weird server states right away. Used carelessly, you could wipe out a database.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;For sample code on reloading classes and running Groovy scripts, check out my repo: &lt;a href=&#34;https://github.com/jonathanlin768/JavaHotFix&#34;&gt;https://github.com/jonathanlin768/JavaHotFix&lt;/a&gt;.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h1 id=&#34;reloading-game-config-tables&#34;&gt;Reloading Game Config Tables&lt;/h1&gt;
+&lt;p&gt;Many zero-downtime hot updates work by reloading game config tables. Sometimes during a release cycle, you can deploy the new code to production first without turning the feature on for players yet. While it is still hidden, designers can tweak balance numbers or adjust event start times to control when the feature goes live.&lt;/p&gt;
+&lt;p&gt;If reloading config tables can turn a feature on, it can also turn a feature off. Create a system feature table that lists each feature ID along with a force-disable flag. In your code, if a feature ID is disabled, block any further execution.&lt;/p&gt;
+&lt;p&gt;That way, if something goes wrong in production—like a new mode getting stuck or rewards being exploited—you can shut off that feature ID right away so no more players trigger the bug.&lt;/p&gt;
+&lt;h1 id=&#34;logging&#34;&gt;Logging&lt;/h1&gt;
+&lt;p&gt;Everyone knows you should write logs, but which logs are actually useful? Different projects have different answers. Still, good logging is essential—no doubt about it.&lt;/p&gt;
+&lt;p&gt;In my experience, you should always log these cases:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Log a &lt;code&gt;warning&lt;/code&gt; when a config table has bad data. During development, designers test their own tables and often enter wrong numbers without realizing it. Logging these catches config mistakes fast.&lt;/li&gt;
+&lt;li&gt;Log an &lt;code&gt;error&lt;/code&gt; when impossible logic gets hit. If a code path should never be reached during normal gameplay—or might even save bad state—always log it. For example, if a game mode requires a party, and a solo player sends a request to enter it, something already went wrong earlier, so log it.&lt;/li&gt;
+&lt;li&gt;Log &lt;code&gt;info&lt;/code&gt; at key steps for features that players keep reporting bugs on. For example, if reward delivery fails after a match, log each stage of the reward flow so you can see exactly which step broke.&lt;/li&gt;
+&lt;li&gt;Log core player actions. You can use &lt;code&gt;info&lt;/code&gt; logs or a separate behavior log pipeline (player actions generate a lot of volume, so writing everything to local log files gets huge; sending them via a message queue to a data warehouse works better). Examples include map transfers in MMOs or battle logs in SLGs.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;When you should skip logging:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Normal validation failures that already return a clear error message to the client. For example, if a player doesn&amp;rsquo;t have enough currency to buy an item and the client already gets a clear error message, logging an error on the server adds little value.&lt;/li&gt;
+&lt;li&gt;Avoid logging inside heavily shared core utility code—or at least add strict conditions. Shared code gets called by many major features, so unconditional logs will flood your log files and make debugging harder.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;strong&gt;When should you use &lt;code&gt;info&lt;/code&gt;, &lt;code&gt;warning&lt;/code&gt;, or &lt;code&gt;error&lt;/code&gt;?&lt;/strong&gt;
+Again, every project has its own rules.&lt;/p&gt;
+&lt;p&gt;My rule of thumb is simple: use &lt;code&gt;info&lt;/code&gt; to observe normal player and server state; use &lt;code&gt;warning&lt;/code&gt; when something looks abnormal but does not stop the player from playing; use &lt;code&gt;error&lt;/code&gt; when hitting that line means something is definitely broken.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Always check internal server logs before a release.&lt;/strong&gt;
+When a release moves into QA testing, do not assume everything is fine just because testers didn&amp;rsquo;t file bugs. Check the internal server logs, especially any new log lines. Anything showing up in internal logs will show up in production—and anything that happens in production can be reproduced internally.&lt;/p&gt;
+&lt;p&gt;Finally, don&amp;rsquo;t worry too much about logging too much. Not having enough logs to find the root cause is much worse.&lt;/p&gt;
+&lt;h1 id=&#34;monitoring-server-health&#34;&gt;Monitoring Server Health&lt;/h1&gt;
+&lt;p&gt;For a few days after a release goes live and new features open up, make a habit of watching production CPU and memory usage. Even if you don&amp;rsquo;t have Grafana set up, you can SSH into the server and check with basic Linux commands. If CPU spikes or memory runs low, raise the issue early so the team can investigate and fix it quickly.&lt;/p&gt;
+&lt;p&gt;This is a great habit because players don&amp;rsquo;t report every problem. They might shrug off minor lag, while under the hood that hidden issue could be putting the whole server at risk.&lt;/p&gt;
+&lt;h1 id=&#34;tracking-down-production-bugs&#34;&gt;Tracking Down Production Bugs&lt;/h1&gt;
+&lt;p&gt;Everything above is about preventing and fixing live issues. Actually tracking down the root cause of a live bug, however, is the hardest part of server development.&lt;/p&gt;
+&lt;p&gt;It is hard because:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;You often cannot reproduce the exact scenario the player ran into.&lt;/li&gt;
+&lt;li&gt;A player&amp;rsquo;s report describes what they &lt;em&gt;think&lt;/em&gt; happened, which may not be what actually broke on the server.&lt;/li&gt;
+&lt;li&gt;Bugs can happen when multiple systems collide under very narrow conditions.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;After hours of digging, you often find that the fix is fewer than 10 lines of code. It sounds funny, yet it happens all the time.&lt;/p&gt;
+&lt;p&gt;Looking back, though, I have realized that every live bug can be found—it is only a matter of time. What really gets in our way is our own mindset.&lt;/p&gt;
+&lt;h2 id=&#34;believe-that-the-bug-can-always-be-found&#34;&gt;Believe That the Bug Can Always Be Found&lt;/h2&gt;
+&lt;p&gt;Computer science is a young field. We are not dealing with something as mysterious and unsolved as the double-slit experiment in physics (okay, if you want to argue about an ultra-rare cosmic-ray bit flip, I give up). Game server setups are built by regular humans like you and me, and the game logic is written by our own team. Every bug has a reason and can be tracked down.&lt;/p&gt;
+&lt;p&gt;While debugging, hold onto one belief:&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&amp;ldquo;Every problem will be solved.&amp;rdquo;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;When debugging a live issue, don&amp;rsquo;t be afraid of the bug, and don&amp;rsquo;t be afraid of people pressuring you. Programmers often have a perfectionist streak—we think everything should be under control because we wrote every line ourselves. That doesn&amp;rsquo;t mean the code won&amp;rsquo;t break. Bugs are normal. Hitting a bug does not mean you are bad at your job; it just means there is something new to learn. Don&amp;rsquo;t let outside pressure rattle you—you are the one in front of the screen facing the problem head-on. Stay calm, focus on the bug, follow the clues like a detective, and every problem will be solved.&lt;/p&gt;
+&lt;h2 id=&#34;read-the-player-report-then-check-the-logs&#34;&gt;Read the Player Report, Then Check the Logs&lt;/h2&gt;
+&lt;p&gt;When a player reports a bug, use their description to identify the feature involved—but don&amp;rsquo;t jump straight into the feature&amp;rsquo;s code right away. That is like looking for a needle in a haystack. Instead, use the feature name and timestamp to search the logs. Check what actions the player took before and after the issue, what items they spent or gained, what other modes they played, and whether any suspicious error logs appeared during that window.&lt;/p&gt;
+&lt;p&gt;At the same time, make sure you understand the rules of the feature itself—its timers, states, and flow. Combine the logs with the feature rules to reconstruct what actually happened to the player.&lt;/p&gt;
+&lt;h2 id=&#34;reproduce-the-players-environment&#34;&gt;Reproduce the Player&amp;rsquo;s Environment&lt;/h2&gt;
+&lt;p&gt;If possible, export the affected player&amp;rsquo;s data into your local server so you can test freely. Getting snapshots from both before and after the bug is even better. Even without their exact data, recreate their setup in an internal environment using their video clip and the server logs. Playing through it yourself almost always gives you new clues. If you truly cannot reproduce it locally, run a script on the live server to print the player&amp;rsquo;s current state—even their current state is useful, since players often have their own way of triggering the bug again.&lt;/p&gt;
+&lt;h2 id=&#34;separate-what-actually-happened-from-guesses-about-why&#34;&gt;Separate &amp;ldquo;What Actually Happened&amp;rdquo; From &amp;ldquo;Guesses About Why&amp;rdquo;&lt;/h2&gt;
+&lt;p&gt;When a big or tricky bug hits production, you will hear a lot of noise from everyone around you. Their ideas aren&amp;rsquo;t always wrong, but they often have nothing to do with the actual issue at hand. Focus on the facts of the bug you need to fix. People who know the game well—but haven&amp;rsquo;t read the code—will throw out plenty of guesses. Stay rational, filter those guesses, and test each claim carefully.&lt;/p&gt;
+&lt;h2 id=&#34;if-you-still-cant-find-it-add-diagnostic-logs&#34;&gt;If You Still Can&amp;rsquo;t Find It, Add Diagnostic Logs&lt;/h2&gt;
+&lt;p&gt;If checking player actions, copying player data locally, recreating the scenario, and discussing with the team still don&amp;rsquo;t turn up the cause, add dedicated diagnostic logs.&lt;/p&gt;
+&lt;p&gt;Diagnostic logs usually serve two goals:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Confirm whether key code paths are actually being reached.&lt;/li&gt;
+&lt;li&gt;Check whether the player&amp;rsquo;s state is valid at a specific point in execution.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Pack as much detail into these logs as you can. If you need to log multiple lines, join them into a single string with &lt;code&gt;StringBuilder&lt;/code&gt; and print them in one log call, so your log collector doesn&amp;rsquo;t split them into disconnected fragments.&lt;/p&gt;
+&lt;p&gt;You can even scope these detailed logs to one specific player—including full stack traces—while they play.&lt;/p&gt;
+</content:encoded>
+    </item>
+    <item>
+      <title>Game Server Dev Notes (2): Avoiding Memory Leaks</title>
+      <link>https://windypath.com/en/posts/game_server_experience_2/</link>
+      <guid>https://windypath.com/en/posts/game_server_experience_2/</guid>
+      <pubDate>Mon, 09 Jun 2025 21:30:14 &#43;0800</pubDate>
+      <description>A memory leak happens when a program manages memory poorly. Simply put, the program allocates memory, stops using it, and never frees it. That memory stays occupied and cannot be reused by the program or reclaimed by th…</description>
+      <content:encoded>&lt;p&gt;A memory leak happens when a program manages memory poorly. Simply put, the program allocates memory, stops using it, and never frees it. That memory stays occupied and cannot be reused by the program or reclaimed by the OS.&lt;/p&gt;
+&lt;h1 id=&#34;why-do-memory-leaks-happen&#34;&gt;Why Do Memory Leaks Happen?&lt;/h1&gt;
+&lt;p&gt;In Java, suppose object &lt;code&gt;A&lt;/code&gt; holds a reference to object &lt;code&gt;B&lt;/code&gt;. Even if &lt;code&gt;A&lt;/code&gt; is the only thing referencing &lt;code&gt;B&lt;/code&gt;, &lt;code&gt;B&lt;/code&gt; cannot be freed as long as &lt;code&gt;A&lt;/code&gt; stays alive. The JVM does not know your business logic. It only sees that &lt;code&gt;A&lt;/code&gt; is still in use and still points to &lt;code&gt;B&lt;/code&gt;, so it assumes &lt;code&gt;B&lt;/code&gt; cannot be garbage-collected.&lt;/p&gt;
+&lt;p&gt;Usually, &lt;code&gt;A&lt;/code&gt; fails to remove its reference to &lt;code&gt;B&lt;/code&gt; because of a bug in business logic. For example, suppose &lt;code&gt;A&lt;/code&gt; is a global singleton manager holding a collection of objects. If &lt;code&gt;B&lt;/code&gt; should have been removed by business logic but wasn&amp;rsquo;t, &lt;code&gt;B&lt;/code&gt; stays inside &lt;code&gt;A&lt;/code&gt; forever and never gets garbage-collected.&lt;/p&gt;
+&lt;h1 id=&#34;how-to-avoid-memory-leaks&#34;&gt;How to Avoid Memory Leaks&lt;/h1&gt;
+&lt;ol&gt;
+&lt;li&gt;Always think about an object&amp;rsquo;s lifecycle when you create it.
+Ask yourself: once this object is created, when should it be destroyed? When the current function returns? When the dungeon run ends? When the party disbands? When the player logs out? Or only when the server shuts down?&lt;/li&gt;
+&lt;li&gt;Prefer IDs or primitive types over direct object references.
+If an object lives past the function that created it, some manager needs to own it. Will anything outside that manager also hold a reference to it? If so, make sure you know when that reference gets cleared. Even better: if the manager assigns each object a unique ID, store only that ID in other objects. Whenever you need the object, look it up from the manager by ID inside your method, use it on the call stack, and let the local reference disappear automatically when the stack frame pops.&lt;/li&gt;
+&lt;li&gt;Add periodic cleanup checks at the business-logic level.
+If the logic is very complex or the codebase is old and you cannot track down every leak, consider running a periodic check to find stale objects in memory and force-remove them. Think of it as manual garbage collection at the application layer.&lt;/li&gt;
+&lt;li&gt;Set an expiration time to limit object lifetime.
+For complex features, attach an expiration timestamp to objects. If an object is accessed after it has expired, clean it up right away.&lt;/li&gt;
+&lt;/ol&gt;
+</content:encoded>
+    </item>
+    <item>
+      <title>Game Server Dev Notes (1): Preventing Item Exploits</title>
+      <link>https://windypath.com/en/posts/game_server_experience_1/</link>
+      <guid>https://windypath.com/en/posts/game_server_experience_1/</guid>
+      <pubDate>Sun, 16 Feb 2025 17:30:14 &#43;0800</pubDate>
+      <description>Preface In years of game server development, most of the daily work looks like “translating” game designers’ requirements into server code. In practice, though, the job requires far more rigor than just getting a featur…</description>
+      <content:encoded>&lt;h1 id=&#34;preface&#34;&gt;Preface&lt;/h1&gt;
+&lt;p&gt;In years of game server development, most of the daily work looks like &amp;ldquo;translating&amp;rdquo; game designers&amp;rsquo; requirements into server code. In practice, though, the job requires far more rigor than just getting a feature to work.&lt;/p&gt;
+&lt;p&gt;Some things you have to watch out for right from the start: always validate client parameters; deduct costs first, update state next, and grant rewards last to stop players from farming exploits. Doing these basics keeps client behavior under the server&amp;rsquo;s control.&lt;/p&gt;
+&lt;p&gt;Other problems show up over long-running projects when multiple features tangle together. A feature you write today might interact with one from early last year, under rare, deeply hidden conditions. These bugs rarely stop the server from booting, but they can open up logic loopholes. They are hard to predict while coding and usually surface during manual QA or load testing when you inspect error logs.&lt;/p&gt;
+&lt;p&gt;Then there are requirements that are too complex or change too fast for programmers to keep up with the designer&amp;rsquo;s thinking. That tests your communication skills—specifically, your ability to uncover the designer&amp;rsquo;s &lt;em&gt;core&lt;/em&gt; goal. What a designer wants is not always what they say, and what they need is not always what they actually tell you. Your code needs room to flex, and you need to anticipate the effect they are really aiming for. Playing different kinds of games yourself also helps you think on the same wavelength as designers.&lt;/p&gt;
+&lt;p&gt;This series collects some of the lessons I have picked up over years of building game servers, written down in my spare time.&lt;/p&gt;
+&lt;h1 id=&#34;preventing-item-exploits&#34;&gt;Preventing Item Exploits&lt;/h1&gt;
+&lt;p&gt;Other than server crashes, the biggest nightmare in an online game is players claiming items infinitely—commonly called item duping or reward exploits. Granting items itself is usually basic code and rarely breaks. The real trouble almost always lies in the business-logic checks &lt;em&gt;before&lt;/em&gt; granting the items.&lt;/p&gt;
+&lt;p&gt;If your checks leave gaps, players can grab items without paying the right cost, which wrecks the game&amp;rsquo;s economy. It is like someone finding a way to shoplift for free with zero consequences—soon nobody wants to work for anything.&lt;/p&gt;
+&lt;h2 id=&#34;the-golden-rule-validate---deduct-cost---update-state---grant-reward&#34;&gt;The Golden Rule: Validate -&amp;gt; Deduct Cost -&amp;gt; Update State -&amp;gt; Grant Reward&lt;/h2&gt;
+&lt;p&gt;No matter what, always follow this exact order: &lt;strong&gt;Validate -&amp;gt; Deduct Cost -&amp;gt; Update State -&amp;gt; Grant Reward&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;Everyone agrees validation comes first, but not everyone agrees on the order of the next three steps. If you use database transactions and locks, you can open a transaction, lock the core objects, check costs and rewards, and commit everything together. In game servers, however, a tiny chance of mismatch on costs or rewards is acceptable (since ops can compensate or claw back items later), while server performance comes first. Paying the cost of transactions and locks every time a player buys an item from the shop or clears a stage would crush server throughput.&lt;/p&gt;
+&lt;p&gt;So without transactions and locks, out of deducting cost, updating state, and granting rewards, we prefer letting the player take the risk if something crashes mid-way: deduct the cost first, then update the state so the next request sees the updated condition, and only grant the reward last.&lt;/p&gt;
+&lt;h2 id=&#34;after-the-fact-safety-net-complete-item-sourcesink-logs&#34;&gt;After-the-Fact Safety Net: Complete Item Source/Sink Logs&lt;/h2&gt;
+&lt;p&gt;Every item a player spends or gains must be logged. Beyond the basics—player info, item info, and quantity changed—each log should include at least two more fields: a log reason enum (a number, so it can be indexed in the database) and detail context (a string recording the related event and IDs, such as the dungeon ID cleared or shop item ID purchased). That way, if an exploit does happen, you can quickly trace exactly how many items were exploited.&lt;/p&gt;
+&lt;p&gt;Ideally, never delete these logs. Use a big-data storage system built to handle huge volumes of structured log data.&lt;/p&gt;
+&lt;h2 id=&#34;prevention-getting-the-state-update-right-matters-most&#34;&gt;Prevention: Getting the State Update Right Matters Most&lt;/h2&gt;
+&lt;p&gt;Almost every item exploit happens because a state flag was not updated properly. Most careful developers remember to update the state.&lt;/p&gt;
+&lt;p&gt;There is a sneakier bug, though: updating the &lt;em&gt;wrong&lt;/em&gt; state—not the one this feature actually checks. This happens most often when you copy code from another feature and miss a detail while editing it.&lt;/p&gt;
+&lt;h2 id=&#34;prevention-double-check-your-item-log-fields&#34;&gt;Prevention: Double-Check Your Item Log Fields&lt;/h2&gt;
+&lt;p&gt;Always verify that your item source/sink logs pass the right reason enum and context fields. This is super easy to overlook. Even when you self-test and see items deducted and added properly in-game, you won&amp;rsquo;t notice wrong log metadata unless you inspect the logs directly.&lt;/p&gt;
+&lt;h2 id=&#34;prevention-self-test-every-line-you-can&#34;&gt;Prevention: Self-Test Every Line You Can&lt;/h2&gt;
+&lt;p&gt;Nobody understands your code better than you—not even a careful lead doing your code review. Never cross your fingers and hope for the best. Whenever you can self-test, click through it one more time and step through it with a debugger. It takes very little time, and it catches mistakes fast.&lt;/p&gt;
+</content:encoded>
+    </item>
+  </channel>
+</rss>
